@@ -13,7 +13,7 @@ After=network.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/sonicroom
+WorkingDirectory=/home/sonicroom/web
 ExecStart=/usr/bin/pnpm start
 Restart=on-failure
 RestartSec=3
@@ -26,7 +26,7 @@ ProtectSystem=strict
 # for RECORDING_RETENTION_DAYS, retrievable with each room's recording
 # password; must survive restarts, so NOT the private /tmp). Create it owned by
 # the service user. Live-stream mixes still go to the private /tmp.
-ReadWritePaths=/home/sonicroom/data
+ReadWritePaths=/home/sonicroom/web/data
 ProtectHome=read-only
 PrivateTmp=true
 
