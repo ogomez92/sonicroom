@@ -1,0 +1,500 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ (you)" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ (tú)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%@ (vous)" } }
+      }
+    },
+    "%@ joined" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ se unió" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%@ a rejoint" } }
+      }
+    },
+    "%@ left" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ salió" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%@ est parti" } }
+      }
+    },
+    "%@ says %@" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ dice: %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%@ dit : %@" } }
+      }
+    },
+    "%@ wants to join" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ quiere entrar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%@ veut rejoindre" } }
+      }
+    },
+    "%@ was removed from the room" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ fue expulsado de la sala" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%@ a été expulsé du salon" } }
+      }
+    },
+    "%lld percent" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%lld por ciento" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%lld pour cent" } }
+      }
+    },
+    "Announce activity" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Anunciar actividad" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Annoncer l'activité" } }
+      }
+    },
+    "Announcements" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Anuncios" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Annonces" } }
+      }
+    },
+    "Automatic" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Automático" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Automatique" } }
+      }
+    },
+    "Boost or attenuate your outgoing voice. Center is normal." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aumenta o reduce tu voz saliente. El centro es normal." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Augmentez ou réduisez votre voix sortante. Le centre est normal." } }
+      }
+    },
+    "Can't reach it: %@" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se puede conectar: %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Connexion impossible : %@" } }
+      }
+    },
+    "Check connection" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprobar conexión" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifier la connexion" } }
+      }
+    },
+    "Check your mic and set its level before joining." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprueba tu micrófono y ajusta su nivel antes de entrar." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérifiez votre micro et réglez son niveau avant de rejoindre." } }
+      }
+    },
+    "Checking…" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comprobando…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vérification…" } }
+      }
+    },
+    "Connecting…" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Conectando…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Connexion…" } }
+      }
+    },
+    "Couldn't join the room (%@)." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo entrar a la sala (%@)." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de rejoindre le salon (%@)." } }
+      }
+    },
+    "Couldn't start audio: %@" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo iniciar el audio: %@" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Impossible de démarrer l'audio : %@" } }
+      }
+    },
+    "Broadcasts your device audio into the call" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Transmite el audio de tu dispositivo a la llamada" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Diffuse l'audio de votre appareil dans l'appel" } }
+      }
+    },
+    "Deafen" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ensordecer" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sourdine" } }
+      }
+    },
+    "Share audio" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Compartir audio" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Partager l'audio" } }
+      }
+    },
+    "Share system audio" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Compartir audio del sistema" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Partager l'audio du système" } }
+      }
+    },
+    "Deafened" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Audio silenciado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Son coupé" } }
+      }
+    },
+    "Deny" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Rechazar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Refuser" } }
+      }
+    },
+    "Display name" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nombre visible" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nom affiché" } }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Listo" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Terminé" } }
+      }
+    },
+    "Ducking" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Atenuación" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Atténuation" } }
+      }
+    },
+    "Earpiece" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Auricular" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Écouteur" } }
+      }
+    },
+    "Empty" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Vacía" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vide" } }
+      }
+    },
+    "Hi-fi voice" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Voz hi-fi" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Voix hi-fi" } }
+      }
+    },
+    "Join room" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Entrar a la sala" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rejoindre le salon" } }
+      }
+    },
+    "Join without a microphone" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Entrar sin micrófono" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rejoindre sans microphone" } }
+      }
+    },
+    "Kick" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Expulsar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Exclure" } }
+      }
+    },
+    "Kick (%lld)" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Expulsar (%lld)" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Exclure (%lld)" } }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Idioma" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Langue" } }
+      }
+    },
+    "Leave" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Salir" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Quitter" } }
+      }
+    },
+    "Let in" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Dejar entrar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Laisser entrer" } }
+      }
+    },
+    "Listening" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Escuchando" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "À l'écoute" } }
+      }
+    },
+    "Make this room public" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hacer pública esta sala" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rendre ce salon public" } }
+      }
+    },
+    "Message" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Mensaje" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Message" } }
+      }
+    },
+    "Mic" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Micro" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Micro" } }
+      }
+    },
+    "Microphone" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Micrófono" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Microphone" } }
+      }
+    },
+    "Microphone access is off. Enable it in Settings to test your mic." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El acceso al micrófono está desactivado. Actívalo en Ajustes para probarlo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L'accès au micro est désactivé. Activez-le dans Réglages pour le tester." } }
+      }
+    },
+    "Microphone level" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nivel del micrófono" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Niveau du micro" } }
+      }
+    },
+    "Microphone level boost" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aumento del nivel del micrófono" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Gain du niveau du micro" } }
+      }
+    },
+    "Music" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Música" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Musique" } }
+      }
+    },
+    "Mute" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Silenciar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Couper le micro" } }
+      }
+    },
+    "No public rooms right now." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No hay salas públicas ahora mismo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucun salon public pour le moment." } }
+      }
+    },
+    "No SonicRoom instance is configured. Add one in Settings." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No hay ninguna instancia de SonicRoom configurada. Añade una en Ajustes." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucune instance SonicRoom n'est configurée. Ajoutez-en une dans Réglages." } }
+      }
+    },
+    "Not voted" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin votar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Pas voté" } }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Desactivado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Désactivé" } }
+      }
+    },
+    "Output" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Salida" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Sortie" } }
+      }
+    },
+    "Public rooms" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Salas públicas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Salons publics" } }
+      }
+    },
+    "Reachable · %lld media workers" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Accesible · %lld procesos multimedia" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Accessible · %lld serveurs multimédias" } }
+      }
+    },
+    "Room" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sala" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Salon" } }
+      }
+    },
+    "Room name" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nombre de la sala" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nom du salon" } }
+      }
+    },
+    "Rooms" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Salas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Salons" } }
+      }
+    },
+    "Send" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Enviar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Envoyer" } }
+      }
+    },
+    "Set your SonicRoom instance in the Settings tab first." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Primero configura tu instancia de SonicRoom en la pestaña Ajustes." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Configurez d'abord votre instance SonicRoom dans l'onglet Réglages." } }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ajustes" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réglages" } }
+      }
+    },
+    "settings.announceFooter" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "How chat messages and joins/leaves are announced. VoiceOver speaks them only with the screen reader on; Speak aloud reads them out for everyone." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cómo se anuncian los mensajes de chat y las entradas/salidas. VoiceOver los dice solo con el lector de pantalla activado; Leer en voz alta los lee para todos." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Comment les messages du chat et les arrivées/départs sont annoncés. VoiceOver les énonce uniquement avec le lecteur d'écran activé ; Lire à voix haute les lit pour tout le monde." } }
+      }
+    },
+    "settings.audioFooter" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Output picks the speaker, earpiece, or whatever's connected. Hi-fi voice captures in stereo and sends a richer ~128 kbps stereo stream — best with headphones, since it turns voice processing off (applies on your next call). Voice processing enables echo cancellation and noise suppression. Sound effects play short cues for joins, leaves, mutes and chat." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La salida elige el altavoz, el auricular o lo que esté conectado. La voz Hi-fi captura en estéreo y envía un flujo estéreo más rico de ~128 kbps, ideal con auriculares, ya que desactiva el procesamiento de voz (se aplica en tu próxima llamada). El procesamiento de voz activa la cancelación de eco y la supresión de ruido. Los efectos de sonido reproducen señales breves para entradas, salidas, silencios y chat." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "La sortie choisit le haut-parleur, l'écouteur ou ce qui est connecté. La voix Hi-fi capture en stéréo et envoie un flux stéréo plus riche à ~128 kbps, idéal avec un casque, car elle désactive le traitement de la voix (appliqué à votre prochain appel). Le traitement de la voix active l'annulation d'écho et la suppression du bruit. Les effets sonores jouent de brefs signaux pour les arrivées, départs, coupures et le chat." } }
+      }
+    },
+    "Sound effects" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Efectos de sonido" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Effets sonores" } }
+      }
+    },
+    "Speak aloud" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Leer en voz alta" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Lire à voix haute" } }
+      }
+    },
+    "Speak normally — aim for the middle of the bar. Boost the level if it stays low." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Habla con normalidad: apunta al centro de la barra. Sube el nivel si se queda bajo." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Parlez normalement — visez le milieu de la barre. Augmentez le niveau s'il reste bas." } }
+      }
+    },
+    "Speaker" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Altavoz" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Haut-parleur" } }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sistema" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Système" } }
+      }
+    },
+    "Test microphone" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Probar micrófono" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Tester le micro" } }
+      }
+    },
+    "That doesn't look like a valid URL." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Eso no parece una URL válida." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Cela ne ressemble pas à une URL valide." } }
+      }
+    },
+    "The server hosting your rooms. Calls, public rooms and chat all use this address." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El servidor que aloja tus salas. Las llamadas, las salas públicas y el chat usan esta dirección." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Le serveur qui héberge vos salons. Les appels, les salons publics et le chat utilisent cette adresse." } }
+      }
+    },
+    "Stop" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Detener" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Arrêter" } }
+      }
+    },
+    "Undeafen" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reactivar audio" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rétablir le son" } }
+      }
+    },
+    "Unmute" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Activar micrófono" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réactiver le micro" } }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Versión" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Version" } }
+      }
+    },
+    "Voice processing" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Procesamiento de voz" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Traitement de la voix" } }
+      }
+    },
+    "Voted" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Votado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Voté" } }
+      }
+    },
+    "Waiting for someone to let you in…" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esperando a que alguien te deje entrar…" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En attente que quelqu'un vous laisse entrer…" } }
+      }
+    },
+    "You were removed from this room." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Te han expulsado de esta sala." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous avez été expulsé de ce salon." } }
+      }
+    },
+    "You've been removed from this room and can't rejoin." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Te han expulsado de esta sala y no puedes volver a entrar." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Vous avez été expulsé de ce salon et ne pouvez pas y revenir." } }
+      }
+    },
+    "Your name" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu nombre" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre nom" } }
+      }
+    },
+    "Your request to join was declined." : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu solicitud para entrar fue rechazada." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre demande pour rejoindre a été refusée." } }
+      }
+    },
+    "SonicRoom instance" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Instancia de SonicRoom" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Instance SonicRoom" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

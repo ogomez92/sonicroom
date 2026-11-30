@@ -1,0 +1,40 @@
+# SwiftLint config for the native iOS app. Only the app + broadcast-extension sources are
+# linted — the webapp/, generated Xcodeproj, build artifacts and SPM checkouts are not ours.
+included:
+  - SonicRoom
+  - SonicRoomBroadcast
+
+excluded:
+  - build
+  - webapp
+  - SonicRoom.xcodeproj
+  - fastlane
+
+# Short identifiers are idiomatic here: loop indices (i), JSON/codec decoding (b/n/s/a/o),
+# mediasoup transport params (p/t), and Result destructuring (v/e). Keep the max-length cap.
+identifier_name:
+  min_length:
+    warning: 1
+    error: 1
+
+# mediasoup/WebRTC delegate callbacks (e.g. onProduce) have fixed 6-param signatures.
+function_parameter_count:
+  warning: 8
+  error: 10
+
+# RoomSession / MediaEngine event handlers run a little long; keep a ceiling, just a higher one.
+function_body_length:
+  warning: 60
+  error: 120
+
+file_length:
+  warning: 600
+  error: 1000
+
+disabled_rules:
+  # Trailing commas in collection literals are intentional (smaller diffs); Swift now allows them.
+  - trailing_comma
+  # Brace on its own line after a wrapped multi-line signature is the house style here.
+  - opening_brace
+  # A couple of file-level banner doc comments aren't attached to a declaration by design.
+  - orphaned_doc_comment

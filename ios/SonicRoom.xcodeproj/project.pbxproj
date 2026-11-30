@@ -1,0 +1,751 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		034EBBB7DF7747E6E5D6C82B /* Mediasoup in Frameworks */ = {isa = PBXBuildFile; productRef = 1F24384A0873978D416C81EC /* Mediasoup */; };
+		0470243E69FA2BF9D80E1D84 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EE1CE16CE7AF0814D36DB09 /* ChatView.swift */; };
+		078B937BF1B91829119C2C30 /* SonicRoomBroadcast.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FE1275369D723406779A079A /* SonicRoomBroadcast.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		149CA81386A1AC8D99148B1A /* BroadcastShareButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBE17D58CCF65C20AD7E938F /* BroadcastShareButton.swift */; };
+		1BEE0766147A38F505C33296 /* SocketIO in Frameworks */ = {isa = PBXBuildFile; productRef = 598C7B9427FF90B0DF8C7670 /* SocketIO */; };
+		20790C97FD5693E90C2E9E58 /* JoinRequestBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBD5527C3ADDFEF80AE5DD56 /* JoinRequestBanner.swift */; };
+		20D6BF0A998091C589DFF7C7 /* SharePublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F89F8E2AD2BB914193B9ECA /* SharePublisher.swift */; };
+		23518C5B8C896852098B7637 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C11FFC1496962DFA51E1610 /* SettingsView.swift */; };
+		29932562C3075B51771C6014 /* SignalingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB6B40117C2393333C8459CF /* SignalingClient.swift */; };
+		3704F0ABD7279A8E6155590A /* AudioControlsBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7AEBB4F7BEE8D1AD650A76D /* AudioControlsBar.swift */; };
+		401344E074671201CFCFD45B /* LobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B07CDAA31867A15452F45DB /* LobbyView.swift */; };
+		45ECF925D3C9F8E5C1BC58E8 /* ParticipantGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535B2FD8B86924A95E6FE22B /* ParticipantGrid.swift */; };
+		47994E77D454CAC3C8521D11 /* InstanceHealth.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1D768A5D66261EE531CA36 /* InstanceHealth.swift */; };
+		48ACC4E6FE188B6884F418D1 /* MicPreviewSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3371C782CE73CA2F0E9AF29 /* MicPreviewSection.swift */; };
+		4C28EEC732B11C956263F699 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B1F9B4E5EF86459FA16A4D /* Haptics.swift */; };
+		4DCBBD30F0E2D9147851958E /* PublicRoomsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5745A72FAA9EEA48218ED56E /* PublicRoomsClient.swift */; };
+		62A045618C3CDC87EC0A5454 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D91A2CE817BB4203B446E56 /* RootView.swift */; };
+		63199166A01B34D019477634 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0AAA708E5296492A9F9EE561 /* Localizable.xcstrings */; };
+		65121EEE1A84D150B1A123B8 /* MediaEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C567988D4129B894D7791419 /* MediaEngine.swift */; };
+		680BB6F55B46DCC896CF0759 /* SampleHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20BAAD8FAFF6663BFAE755AE /* SampleHandler.swift */; };
+		6EEB66C5680B36BF413A3414 /* SocketIO in Frameworks */ = {isa = PBXBuildFile; productRef = 527C7BF12F8F288A46905FBF /* SocketIO */; };
+		79C8BE8E8DD66957D116974F /* SignalingMediaAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 632C371942A9AE89560F0405 /* SignalingMediaAdapter.swift */; };
+		81534235100467914C7F3042 /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3787F9E196D3C239F8F3331 /* JSONValue.swift */; };
+		86386E9E10D5442EBEA78F3A /* SignalingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB6B40117C2393333C8459CF /* SignalingClient.swift */; };
+		8728495B7FD19A685539E47C /* ProtocolDTOs.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC8C9962253085B455D915CA /* ProtocolDTOs.swift */; };
+		8ACA2B9F927B1AA32E39589A /* MicLevelMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD27C67D19FD7D37ED3670A8 /* MicLevelMonitor.swift */; };
+		9807A8715E2F2B0CD5594AEA /* RoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F3FA0ACFAC7E647DB2B75C8 /* RoomView.swift */; };
+		A097818C8E5B3F518AEC22E1 /* SonicRoomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11565797C031EB273A72F460 /* SonicRoomApp.swift */; };
+		B165B9320889EBC882AA22F1 /* SoundCues.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05539026794E6DF6051198FD /* SoundCues.swift */; };
+		B5395CAA567A9333B8723ABA /* SharedConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338ED0D35525DA435627C5A8 /* SharedConfig.swift */; };
+		B794AE763C826DD78A8D6A88 /* BroadcastAudioDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26109CDD2A07ADC904D43F6F /* BroadcastAudioDevice.swift */; };
+		C12483EF9B814F10EDB7AF86 /* ProtocolDTOs.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC8C9962253085B455D915CA /* ProtocolDTOs.swift */; };
+		C15AF8369F037D730AADD385 /* SharedConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338ED0D35525DA435627C5A8 /* SharedConfig.swift */; };
+		C34F0CABAEE94EE37AB64D51 /* RoomModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 865E04666DD177660816591E /* RoomModels.swift */; };
+		C77969DBD6F63BEF68BE8EF9 /* AudioSessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097F1920D03E60EE3E38E55D /* AudioSessionController.swift */; };
+		CAC27E9B9535B10CE7BDB331 /* StereoAudioDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06B7E2854C2CA95914CA2DAB /* StereoAudioDevice.swift */; };
+		D7C52AC2BFC192C06B8E52FF /* RoomSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DB63AFD5DE17F50303C6FC7 /* RoomSession.swift */; };
+		D86590660E5A7504B98A98FE /* RoomModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 865E04666DD177660816591E /* RoomModels.swift */; };
+		E320A13EAF57359EBD302A81 /* CueSynth.swift in Sources */ = {isa = PBXBuildFile; fileRef = F625F62D285696827C502579 /* CueSynth.swift */; };
+		F599CA328060E5533F649029 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2AB5EC5C97518BDED4A5997 /* AppSettings.swift */; };
+		F6D06951733373455DE537EA /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3787F9E196D3C239F8F3331 /* JSONValue.swift */; };
+		F70CEE68BAF4CF50ED97687E /* Announcer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD9C53203C3435F8505F17C2 /* Announcer.swift */; };
+		FE5D1B7CE57FE8688AA994C7 /* AudioSessionLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419D6BC7EFD305321973292B /* AudioSessionLogger.swift */; };
+		FE9871449960B4C54F9A9DD6 /* Mediasoup in Frameworks */ = {isa = PBXBuildFile; productRef = 67978063AED4DD62AD26A0A8 /* Mediasoup */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		43A49E060BC2F624258C4DFB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F3EE87DC8224DA2B93D5FE9B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A66735851DE4F1995684D774;
+			remoteInfo = SonicRoomBroadcast;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0F139A23D2F526CFB0E4F5FF /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				078B937BF1B91829119C2C30 /* SonicRoomBroadcast.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		05539026794E6DF6051198FD /* SoundCues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundCues.swift; sourceTree = "<group>"; };
+		06B7E2854C2CA95914CA2DAB /* StereoAudioDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StereoAudioDevice.swift; sourceTree = "<group>"; };
+		097F1920D03E60EE3E38E55D /* AudioSessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionController.swift; sourceTree = "<group>"; };
+		0AAA708E5296492A9F9EE561 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		0F89F8E2AD2BB914193B9ECA /* SharePublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharePublisher.swift; sourceTree = "<group>"; };
+		110DC6C9C8996198525B69F5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		11565797C031EB273A72F460 /* SonicRoomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonicRoomApp.swift; sourceTree = "<group>"; };
+		1ADE7B09D5DF8933A1F4A013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		1DB63AFD5DE17F50303C6FC7 /* RoomSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomSession.swift; sourceTree = "<group>"; };
+		1EE1CE16CE7AF0814D36DB09 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		20BAAD8FAFF6663BFAE755AE /* SampleHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleHandler.swift; sourceTree = "<group>"; };
+		26109CDD2A07ADC904D43F6F /* BroadcastAudioDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastAudioDevice.swift; sourceTree = "<group>"; };
+		2F3FA0ACFAC7E647DB2B75C8 /* RoomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomView.swift; sourceTree = "<group>"; };
+		338ED0D35525DA435627C5A8 /* SharedConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedConfig.swift; sourceTree = "<group>"; };
+		38B1F9B4E5EF86459FA16A4D /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		3D91A2CE817BB4203B446E56 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		419D6BC7EFD305321973292B /* AudioSessionLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionLogger.swift; sourceTree = "<group>"; };
+		535B2FD8B86924A95E6FE22B /* ParticipantGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticipantGrid.swift; sourceTree = "<group>"; };
+		5745A72FAA9EEA48218ED56E /* PublicRoomsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicRoomsClient.swift; sourceTree = "<group>"; };
+		632C371942A9AE89560F0405 /* SignalingMediaAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalingMediaAdapter.swift; sourceTree = "<group>"; };
+		6B07CDAA31867A15452F45DB /* LobbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyView.swift; sourceTree = "<group>"; };
+		7C11FFC1496962DFA51E1610 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		865E04666DD177660816591E /* RoomModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomModels.swift; sourceTree = "<group>"; };
+		AFF9E31E20EFD53CB3E25FB9 /* SonicRoomBroadcast.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SonicRoomBroadcast.entitlements; sourceTree = "<group>"; };
+		BBD5527C3ADDFEF80AE5DD56 /* JoinRequestBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinRequestBanner.swift; sourceTree = "<group>"; };
+		BD27C67D19FD7D37ED3670A8 /* MicLevelMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicLevelMonitor.swift; sourceTree = "<group>"; };
+		BD9C53203C3435F8505F17C2 /* Announcer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Announcer.swift; sourceTree = "<group>"; };
+		C3787F9E196D3C239F8F3331 /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
+		C567988D4129B894D7791419 /* MediaEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaEngine.swift; sourceTree = "<group>"; };
+		C7AEBB4F7BEE8D1AD650A76D /* AudioControlsBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioControlsBar.swift; sourceTree = "<group>"; };
+		CB6B40117C2393333C8459CF /* SignalingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalingClient.swift; sourceTree = "<group>"; };
+		D2AB5EC5C97518BDED4A5997 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		D3371C782CE73CA2F0E9AF29 /* MicPreviewSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicPreviewSection.swift; sourceTree = "<group>"; };
+		DBE17D58CCF65C20AD7E938F /* BroadcastShareButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastShareButton.swift; sourceTree = "<group>"; };
+		E158BC043EB9139BFD841ECE /* SonicRoom.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SonicRoom.entitlements; sourceTree = "<group>"; };
+		E820A6A02A1B4D1E1B119BFA /* SonicRoom.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SonicRoom.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EE1D768A5D66261EE531CA36 /* InstanceHealth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstanceHealth.swift; sourceTree = "<group>"; };
+		F625F62D285696827C502579 /* CueSynth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CueSynth.swift; sourceTree = "<group>"; };
+		FC8C9962253085B455D915CA /* ProtocolDTOs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolDTOs.swift; sourceTree = "<group>"; };
+		FE1275369D723406779A079A /* SonicRoomBroadcast.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SonicRoomBroadcast.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9B94B532B2FB209C18CBF0CF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EEB66C5680B36BF413A3414 /* SocketIO in Frameworks */,
+				034EBBB7DF7747E6E5D6C82B /* Mediasoup in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CF17BCF8495AD7D5317348FD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1BEE0766147A38F505C33296 /* SocketIO in Frameworks */,
+				FE9871449960B4C54F9A9DD6 /* Mediasoup in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2CB3ACF6CC6A3BD8C533DA96 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				D2AB5EC5C97518BDED4A5997 /* AppSettings.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		306A16EAE9693F4E7EA9E3A3 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				85A61E1D07CD234E8275C3A0 /* Lobby */,
+				9382AF4DCC312C9A1C438996 /* Room */,
+				7BED94D22E428E17C94C375C /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		7BED94D22E428E17C94C375C /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				7C11FFC1496962DFA51E1610 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		85A61E1D07CD234E8275C3A0 /* Lobby */ = {
+			isa = PBXGroup;
+			children = (
+				6B07CDAA31867A15452F45DB /* LobbyView.swift */,
+				D3371C782CE73CA2F0E9AF29 /* MicPreviewSection.swift */,
+			);
+			path = Lobby;
+			sourceTree = "<group>";
+		};
+		866BA5EBEF5B656237571CF4 /* Signaling */ = {
+			isa = PBXGroup;
+			children = (
+				EE1D768A5D66261EE531CA36 /* InstanceHealth.swift */,
+				C3787F9E196D3C239F8F3331 /* JSONValue.swift */,
+				FC8C9962253085B455D915CA /* ProtocolDTOs.swift */,
+				5745A72FAA9EEA48218ED56E /* PublicRoomsClient.swift */,
+				CB6B40117C2393333C8459CF /* SignalingClient.swift */,
+				632C371942A9AE89560F0405 /* SignalingMediaAdapter.swift */,
+			);
+			path = Signaling;
+			sourceTree = "<group>";
+		};
+		9382AF4DCC312C9A1C438996 /* Room */ = {
+			isa = PBXGroup;
+			children = (
+				C7AEBB4F7BEE8D1AD650A76D /* AudioControlsBar.swift */,
+				DBE17D58CCF65C20AD7E938F /* BroadcastShareButton.swift */,
+				1EE1CE16CE7AF0814D36DB09 /* ChatView.swift */,
+				BBD5527C3ADDFEF80AE5DD56 /* JoinRequestBanner.swift */,
+				535B2FD8B86924A95E6FE22B /* ParticipantGrid.swift */,
+				2F3FA0ACFAC7E647DB2B75C8 /* RoomView.swift */,
+			);
+			path = Room;
+			sourceTree = "<group>";
+		};
+		9D6ABD246D1157EB8C2F65F2 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3D91A2CE817BB4203B446E56 /* RootView.swift */,
+				11565797C031EB273A72F460 /* SonicRoomApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		B0D831373B6B66440C02E12A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E820A6A02A1B4D1E1B119BFA /* SonicRoom.app */,
+				FE1275369D723406779A079A /* SonicRoomBroadcast.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B2B68A348D1A2053A2B6B3A9 /* SonicRoomBroadcast */ = {
+			isa = PBXGroup;
+			children = (
+				26109CDD2A07ADC904D43F6F /* BroadcastAudioDevice.swift */,
+				110DC6C9C8996198525B69F5 /* Info.plist */,
+				20BAAD8FAFF6663BFAE755AE /* SampleHandler.swift */,
+				0F89F8E2AD2BB914193B9ECA /* SharePublisher.swift */,
+				AFF9E31E20EFD53CB3E25FB9 /* SonicRoomBroadcast.entitlements */,
+			);
+			path = SonicRoomBroadcast;
+			sourceTree = "<group>";
+		};
+		B3825495B173D6048151660C /* Media */ = {
+			isa = PBXGroup;
+			children = (
+				097F1920D03E60EE3E38E55D /* AudioSessionController.swift */,
+				419D6BC7EFD305321973292B /* AudioSessionLogger.swift */,
+				F625F62D285696827C502579 /* CueSynth.swift */,
+				C567988D4129B894D7791419 /* MediaEngine.swift */,
+				BD27C67D19FD7D37ED3670A8 /* MicLevelMonitor.swift */,
+				05539026794E6DF6051198FD /* SoundCues.swift */,
+				06B7E2854C2CA95914CA2DAB /* StereoAudioDevice.swift */,
+			);
+			path = Media;
+			sourceTree = "<group>";
+		};
+		B6184E7C50FC84765F8E604D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				865E04666DD177660816591E /* RoomModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C17EBA0CDF5A2DDB5D4B3C3B /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				338ED0D35525DA435627C5A8 /* SharedConfig.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		DEC6409A9A69A1C1279A71D5 = {
+			isa = PBXGroup;
+			children = (
+				F2B6C8D8EDE15C72FAFCE449 /* SonicRoom */,
+				B2B68A348D1A2053A2B6B3A9 /* SonicRoomBroadcast */,
+				B0D831373B6B66440C02E12A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F0BAB72C6AF087372C9F31A5 /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				BD9C53203C3435F8505F17C2 /* Announcer.swift */,
+				38B1F9B4E5EF86459FA16A4D /* Haptics.swift */,
+				1DB63AFD5DE17F50303C6FC7 /* RoomSession.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		F2B6C8D8EDE15C72FAFCE449 /* SonicRoom */ = {
+			isa = PBXGroup;
+			children = (
+				1ADE7B09D5DF8933A1F4A013 /* Info.plist */,
+				0AAA708E5296492A9F9EE561 /* Localizable.xcstrings */,
+				E158BC043EB9139BFD841ECE /* SonicRoom.entitlements */,
+				9D6ABD246D1157EB8C2F65F2 /* App */,
+				B3825495B173D6048151660C /* Media */,
+				B6184E7C50FC84765F8E604D /* Models */,
+				F0BAB72C6AF087372C9F31A5 /* Session */,
+				2CB3ACF6CC6A3BD8C533DA96 /* Settings */,
+				C17EBA0CDF5A2DDB5D4B3C3B /* Shared */,
+				866BA5EBEF5B656237571CF4 /* Signaling */,
+				306A16EAE9693F4E7EA9E3A3 /* Views */,
+			);
+			path = SonicRoom;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A66735851DE4F1995684D774 /* SonicRoomBroadcast */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 958CE67E8E8E62B026A07EAF /* Build configuration list for PBXNativeTarget "SonicRoomBroadcast" */;
+			buildPhases = (
+				C1F5AB7198110CD1FC1DC29C /* Sources */,
+				9B94B532B2FB209C18CBF0CF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SonicRoomBroadcast;
+			packageProductDependencies = (
+				527C7BF12F8F288A46905FBF /* SocketIO */,
+				1F24384A0873978D416C81EC /* Mediasoup */,
+			);
+			productName = SonicRoomBroadcast;
+			productReference = FE1275369D723406779A079A /* SonicRoomBroadcast.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C950E756D349D6CF253AB86F /* SonicRoom */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 62DDAD6A919B06B51F55F270 /* Build configuration list for PBXNativeTarget "SonicRoom" */;
+			buildPhases = (
+				BC44B82A188A8A3BB39839CF /* Sources */,
+				E8657F8AC716579C3C5927C9 /* Resources */,
+				CF17BCF8495AD7D5317348FD /* Frameworks */,
+				0F139A23D2F526CFB0E4F5FF /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2525DBDBC8C4730509F311D2 /* PBXTargetDependency */,
+			);
+			name = SonicRoom;
+			packageProductDependencies = (
+				598C7B9427FF90B0DF8C7670 /* SocketIO */,
+				67978063AED4DD62AD26A0A8 /* Mediasoup */,
+			);
+			productName = SonicRoom;
+			productReference = E820A6A02A1B4D1E1B119BFA /* SonicRoom.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F3EE87DC8224DA2B93D5FE9B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					A66735851DE4F1995684D774 = {
+						DevelopmentTeam = 4TH9Y6ZAQC;
+					};
+					C950E756D349D6CF253AB86F = {
+						DevelopmentTeam = 4TH9Y6ZAQC;
+					};
+				};
+			};
+			buildConfigurationList = 486DD809E2851A289EFB2404 /* Build configuration list for PBXProject "SonicRoom" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				es,
+				fr,
+			);
+			mainGroup = DEC6409A9A69A1C1279A71D5;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				ED3208C156F9109FCC5F7CDA /* XCRemoteSwiftPackageReference "mediasoup-client-swift" */,
+				3C80CB8BB0B6D045D8A7880E /* XCRemoteSwiftPackageReference "socket.io-client-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B0D831373B6B66440C02E12A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C950E756D349D6CF253AB86F /* SonicRoom */,
+				A66735851DE4F1995684D774 /* SonicRoomBroadcast */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E8657F8AC716579C3C5927C9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63199166A01B34D019477634 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BC44B82A188A8A3BB39839CF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F70CEE68BAF4CF50ED97687E /* Announcer.swift in Sources */,
+				F599CA328060E5533F649029 /* AppSettings.swift in Sources */,
+				3704F0ABD7279A8E6155590A /* AudioControlsBar.swift in Sources */,
+				C77969DBD6F63BEF68BE8EF9 /* AudioSessionController.swift in Sources */,
+				FE5D1B7CE57FE8688AA994C7 /* AudioSessionLogger.swift in Sources */,
+				149CA81386A1AC8D99148B1A /* BroadcastShareButton.swift in Sources */,
+				0470243E69FA2BF9D80E1D84 /* ChatView.swift in Sources */,
+				E320A13EAF57359EBD302A81 /* CueSynth.swift in Sources */,
+				4C28EEC732B11C956263F699 /* Haptics.swift in Sources */,
+				47994E77D454CAC3C8521D11 /* InstanceHealth.swift in Sources */,
+				81534235100467914C7F3042 /* JSONValue.swift in Sources */,
+				20790C97FD5693E90C2E9E58 /* JoinRequestBanner.swift in Sources */,
+				401344E074671201CFCFD45B /* LobbyView.swift in Sources */,
+				65121EEE1A84D150B1A123B8 /* MediaEngine.swift in Sources */,
+				8ACA2B9F927B1AA32E39589A /* MicLevelMonitor.swift in Sources */,
+				48ACC4E6FE188B6884F418D1 /* MicPreviewSection.swift in Sources */,
+				45ECF925D3C9F8E5C1BC58E8 /* ParticipantGrid.swift in Sources */,
+				C12483EF9B814F10EDB7AF86 /* ProtocolDTOs.swift in Sources */,
+				4DCBBD30F0E2D9147851958E /* PublicRoomsClient.swift in Sources */,
+				C34F0CABAEE94EE37AB64D51 /* RoomModels.swift in Sources */,
+				D7C52AC2BFC192C06B8E52FF /* RoomSession.swift in Sources */,
+				9807A8715E2F2B0CD5594AEA /* RoomView.swift in Sources */,
+				62A045618C3CDC87EC0A5454 /* RootView.swift in Sources */,
+				23518C5B8C896852098B7637 /* SettingsView.swift in Sources */,
+				C15AF8369F037D730AADD385 /* SharedConfig.swift in Sources */,
+				29932562C3075B51771C6014 /* SignalingClient.swift in Sources */,
+				79C8BE8E8DD66957D116974F /* SignalingMediaAdapter.swift in Sources */,
+				A097818C8E5B3F518AEC22E1 /* SonicRoomApp.swift in Sources */,
+				B165B9320889EBC882AA22F1 /* SoundCues.swift in Sources */,
+				CAC27E9B9535B10CE7BDB331 /* StereoAudioDevice.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1F5AB7198110CD1FC1DC29C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B794AE763C826DD78A8D6A88 /* BroadcastAudioDevice.swift in Sources */,
+				F6D06951733373455DE537EA /* JSONValue.swift in Sources */,
+				8728495B7FD19A685539E47C /* ProtocolDTOs.swift in Sources */,
+				D86590660E5A7504B98A98FE /* RoomModels.swift in Sources */,
+				680BB6F55B46DCC896CF0759 /* SampleHandler.swift in Sources */,
+				20D6BF0A998091C589DFF7C7 /* SharePublisher.swift in Sources */,
+				B5395CAA567A9333B8723ABA /* SharedConfig.swift in Sources */,
+				86386E9E10D5442EBEA78F3A /* SignalingClient.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2525DBDBC8C4730509F311D2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A66735851DE4F1995684D774 /* SonicRoomBroadcast */;
+			targetProxy = 43A49E060BC2F624258C4DFB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0B93E790B8C0DAD6D7510312 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SonicRoom/SonicRoom.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4TH9Y6ZAQC;
+				INFOPLIST_FILE = SonicRoom/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oriolgomez.sonicroom;
+				PRODUCT_NAME = SonicRoom;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		39BEB1A1A78EAD93CEB6AF26 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		3C6072663A198375B9D4592D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SonicRoomBroadcast/SonicRoomBroadcast.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4TH9Y6ZAQC;
+				INFOPLIST_FILE = SonicRoomBroadcast/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oriolgomez.sonicroom.broadcast;
+				PRODUCT_NAME = SonicRoomBroadcast;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9BCF72AF60CD3626C6691335 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SonicRoomBroadcast/SonicRoomBroadcast.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4TH9Y6ZAQC;
+				INFOPLIST_FILE = SonicRoomBroadcast/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oriolgomez.sonicroom.broadcast;
+				PRODUCT_NAME = SonicRoomBroadcast;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B113CE9F7420331EB21C0875 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BA659C300483B990E9ED811D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SonicRoom/SonicRoom.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4TH9Y6ZAQC;
+				INFOPLIST_FILE = SonicRoom/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oriolgomez.sonicroom;
+				PRODUCT_NAME = SonicRoom;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		486DD809E2851A289EFB2404 /* Build configuration list for PBXProject "SonicRoom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				39BEB1A1A78EAD93CEB6AF26 /* Debug */,
+				B113CE9F7420331EB21C0875 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		62DDAD6A919B06B51F55F270 /* Build configuration list for PBXNativeTarget "SonicRoom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA659C300483B990E9ED811D /* Debug */,
+				0B93E790B8C0DAD6D7510312 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		958CE67E8E8E62B026A07EAF /* Build configuration list for PBXNativeTarget "SonicRoomBroadcast" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9BCF72AF60CD3626C6691335 /* Debug */,
+				3C6072663A198375B9D4592D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3C80CB8BB0B6D045D8A7880E /* XCRemoteSwiftPackageReference "socket.io-client-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/socketio/socket.io-client-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 16.1.0;
+			};
+		};
+		ED3208C156F9109FCC5F7CDA /* XCRemoteSwiftPackageReference "mediasoup-client-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/VLprojects/mediasoup-client-swift";
+			requirement = {
+				kind = exactVersion;
+				version = 0.13.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1F24384A0873978D416C81EC /* Mediasoup */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED3208C156F9109FCC5F7CDA /* XCRemoteSwiftPackageReference "mediasoup-client-swift" */;
+			productName = Mediasoup;
+		};
+		527C7BF12F8F288A46905FBF /* SocketIO */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3C80CB8BB0B6D045D8A7880E /* XCRemoteSwiftPackageReference "socket.io-client-swift" */;
+			productName = SocketIO;
+		};
+		598C7B9427FF90B0DF8C7670 /* SocketIO */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3C80CB8BB0B6D045D8A7880E /* XCRemoteSwiftPackageReference "socket.io-client-swift" */;
+			productName = SocketIO;
+		};
+		67978063AED4DD62AD26A0A8 /* Mediasoup */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED3208C156F9109FCC5F7CDA /* XCRemoteSwiftPackageReference "mediasoup-client-swift" */;
+			productName = Mediasoup;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F3EE87DC8224DA2B93D5FE9B /* Project object */;
+}

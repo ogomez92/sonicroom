@@ -1,0 +1,25 @@
+{
+  "name": "sonicroom",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter server dev & pnpm --filter client dev",
+    "dev:server": "pnpm --filter server dev",
+    "dev:client": "pnpm --filter client dev",
+    "build": "pnpm --filter client build",
+    "start": "pnpm --filter server start",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "manual": "docs/manual/build.sh",
+    "reserve": "pnpm --silent --filter server exec tsx scripts/reserve.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.9.10",
+    "typescript-eslint": "^8.72.1"
+  },
+  "packageManager": "pnpm@11.22.0"
+}

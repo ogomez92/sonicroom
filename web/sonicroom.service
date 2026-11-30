@@ -1,0 +1,34 @@
+# Sample systemd unit — copy to /etc/systemd/system/sonicroom.service and adjust
+# the paths. Deliberately carries NO configuration: everything the server reads
+# (PORT, ANNOUNCED_IP/ANNOUNCED_IP6, INSTANCE_NAME, ...) lives in the gitignored
+# .env at the repo root, so this file is safe to commit and there is exactly one
+# place to edit. See .env.example.
+#
+# Note: real environment variables win over .env — if you do add Environment=
+# lines here, they override the .env value rather than the other way round.
+
+[Unit]
+Description=SonicRoom audio conferencing server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/sonicroom
+ExecStart=/usr/bin/pnpm start
+Restart=on-failure
+RestartSec=3
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+# The only thing the server writes inside the tree: data/ — the room-reservations
+# store (edited by the /admin UI and `pnpm reserve`) and data/recordings/ (kept
+# for RECORDING_RETENTION_DAYS, retrievable with each room's recording
+# password; must survive restarts, so NOT the private /tmp). Create it owned by
+# the service user. Live-stream mixes still go to the private /tmp.
+ReadWritePaths=/home/sonicroom/data
+ProtectHome=read-only
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

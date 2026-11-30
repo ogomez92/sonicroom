@@ -1,0 +1,108 @@
+name: SonicRoom
+options:
+  bundleIdPrefix: com.oriolgomez
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+packages:
+  SocketIO:
+    url: https://github.com/socketio/socket.io-client-swift
+    from: "16.1.0"
+  Mediasoup:
+    url: https://github.com/VLprojects/mediasoup-client-swift
+    exactVersion: "0.13.0"
+targets:
+  SonicRoom:
+    type: application
+    platform: iOS
+    sources:
+      - path: SonicRoom
+    dependencies:
+      - package: SocketIO
+        product: SocketIO
+      - package: Mediasoup
+        product: Mediasoup
+      - target: SonicRoomBroadcast
+    info:
+      path: SonicRoom/Info.plist
+      properties:
+        UILaunchScreen: {}
+        CFBundleDisplayName: SonicRoom
+        CFBundleLocalizations:
+          - en
+          - es
+          - fr
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: SonicRoom uses your microphone so you can talk in voice rooms.
+        NSLocalNetworkUsageDescription: SonicRoom connects to audio servers on your network for low-latency calls.
+        UIBackgroundModes:
+          - audio
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    entitlements:
+      path: SonicRoom/SonicRoom.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.oriolgomez.sonicroom
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        DEVELOPMENT_TEAM: 4TH9Y6ZAQC
+        PRODUCT_NAME: SonicRoom
+        PRODUCT_BUNDLE_IDENTIFIER: com.oriolgomez.sonicroom
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_STRICT_CONCURRENCY: complete
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+  # ReplayKit Broadcast Upload Extension. Runs in its own process when the user starts a
+  # system-audio broadcast; joins the room as its own peer and produces a stereo `share`
+  # track fed by the captured system audio. Shares the room/instance/token with the main
+  # app via the App Group. Reuses the app-agnostic signalling + DTO files.
+  SonicRoomBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SonicRoomBroadcast
+      - path: SonicRoom/Signaling/JSONValue.swift
+      - path: SonicRoom/Signaling/ProtocolDTOs.swift
+      - path: SonicRoom/Signaling/SignalingClient.swift
+      - path: SonicRoom/Models/RoomModels.swift
+      - path: SonicRoom/Shared/SharedConfig.swift
+    dependencies:
+      - package: SocketIO
+        product: SocketIO
+      - package: Mediasoup
+        product: Mediasoup
+    info:
+      path: SonicRoomBroadcast/Info.plist
+      properties:
+        CFBundleDisplayName: SonicRoom Audio Share
+        # The extension is its own process, so Local Network privacy (TCC) is NOT inherited
+        # from the host app. Without this, the share peer's socket to a LAN dev/instance
+        # server is silently denied and the broadcast produces no audio. Required even though
+        # the host app already declares it.
+        NSLocalNetworkUsageDescription: SonicRoom shares your device audio to voice servers on your network.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    entitlements:
+      path: SonicRoomBroadcast/SonicRoomBroadcast.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.oriolgomez.sonicroom
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        DEVELOPMENT_TEAM: 4TH9Y6ZAQC
+        PRODUCT_NAME: SonicRoomBroadcast
+        PRODUCT_BUNDLE_IDENTIFIER: com.oriolgomez.sonicroom.broadcast
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_STRICT_CONCURRENCY: complete
+        TARGETED_DEVICE_FAMILY: "1,2"

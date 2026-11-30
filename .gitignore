@@ -1,0 +1,73 @@
+# ---- secrets (never commit) ----
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
+keystore.properties
+fastlane/api_key.json
+**/fastlane/api_key.json
+**/fastlane/.env*
+
+# ---- server runtime (lives next to the checkout on the VPS) ----
+/data/
+/backups/
+/apns.p8
+.pm2/
+
+# ---- iOS / Xcode ----
+build/
+build-device/
+DerivedData/
+xcuserdata/
+*.ipa
+*.dSYM
+*.dSYM.zip
+**/fastlane/report.xml
+**/fastlane/Preview.html
+**/fastlane/test_output/
+**/fastlane/testflight/
+**/fastlane/screenshots/**/*.png
+
+# ---- Android / Gradle ----
+.gradle/
+.kotlin/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.hprof
+
+# ---- web / node ----
+node_modules/
+.pnpm-store/
+.svelte-kit/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+
+# ---- editors / OS ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+
+# ---- local databases ----
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+
+# ---- more tool caches ----
+.vs/
+.build/
+.swiftpm/
