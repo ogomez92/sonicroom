@@ -1,4 +1,4 @@
-import { Headphones, BookOpen } from "lucide-react";
+import { Headphones, BookOpen, Keyboard } from "lucide-react";
 import { useRoomStore } from "../stores/room";
 import { m } from "../paraglide/messages.js";
 
@@ -48,12 +48,26 @@ export function ManualLink() {
 // MODERATED room created with "hide the Powered by link" drops the attribution
 // inside that room only (the store's policy is null everywhere else, so the
 // lobby and ordinary rooms always show it).
-export function FooterLinks() {
+//
+// In the room, `onShowShortcuts` adds a "Keyboard shortcuts (?)" button that
+// opens the same cheat sheet as the ? key (the lobby has no room shortcuts).
+export function FooterLinks({ onShowShortcuts }: { onShowShortcuts?: () => void } = {}) {
   const hidePoweredBy = useRoomStore((s) => s.moderation?.hidePoweredBy ?? false);
   return (
     <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
       {!hidePoweredBy && <PoweredBy />}
       <ManualLink />
+      {onShowShortcuts && (
+        <button
+          type="button"
+          onClick={onShowShortcuts}
+          aria-haspopup="dialog"
+          className="inline-flex items-center gap-1.5 text-xs text-sonic-400 transition-colors hover:text-sonic-accent focus-visible:text-sonic-accent focus-visible:outline-none"
+        >
+          <Keyboard className="h-3.5 w-3.5" aria-hidden="true" />
+          {m.footer_shortcuts()}
+        </button>
+      )}
     </div>
   );
 }

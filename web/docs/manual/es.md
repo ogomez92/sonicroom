@@ -285,11 +285,25 @@ momento, por ejemplo:
 
 Los fragmentos que puedes oír son: _tú_, _solo texto_ (entró sin micrófono),
 _silenciado_, _hablando_, _compartiendo vídeo_, _compartiendo pantalla_,
-_fijado_, _silenciado por ti_, y un recuento de votos cuando hay una votación en
+_fijado_, _silenciado por ti_, _monitoreando tu audio_ (en tu propia fila, mientras te escuchas), y un recuento de votos cuando hay una votación en
 marcha para expulsar a esa persona.
 
 Pulsa `Enter` sobre una fila para abrir las opciones de esa persona. Eso
 sustituye la lista por una segunda lista, y `Escape` o `Retroceso` te devuelve.
+
+**Atajos sobre la persona seleccionada.** Sin abrir sus opciones, estando sobre
+una fila:
+
+- Los números ponen su volumen (solo para ti): `1` al 10 %, `2` al 20 %, … `9`
+  al 90 % y `0` al 100 %. La tecla a la izquierda del `1` (`º` en un teclado
+  español) lo pone al 0 %. Sobre tu propia fila cambian tu nivel de micrófono.
+- `Ctrl` + `M` la silencia o reactiva **solo para ti**.
+- `Ctrl` + `Mayús` + `M` la silencia **para todos** — solo en salas moderadas y
+  si tienes permiso. Fuera de la lista, la misma combinación silencia a toda la
+  sala; dentro de la lista actúa solo sobre la persona seleccionada.
+
+Sirven igual dentro de sus opciones. Lee las teclas físicas, así que funcionan
+con cualquier distribución de teclado.
 
 ## Opciones de participante
 
@@ -300,6 +314,10 @@ Lo que encuentras aquí depende de la fila que hayas abierto.
 - **Tu nivel de micrófono** — un deslizador. `Izquierda`/`Derecha` para cambiar,
   `Inicio`/`Fin` para el mínimo y el máximo. Es una ganancia que se aplica antes
   de que tu voz salga de tu equipo, así que cambia lo que oye todo el mundo.
+- **Monitorear mi audio** / **Dejar de monitorear mi audio** — te oyes a ti
+  mismo, con el nivel de micrófono que hayas puesto, hasta que lo quitas (o
+  sales de la sala). Usa auriculares: con altavoces se acopla. Si te silencias o
+  ensordeces, el monitoreo calla también. Atajo: `Ctrl` + `Alt` + `M`.
 - **Describir mi vídeo** y **Fijar mi vídeo** — solo en videollamadas.
 
 **En la fila de otra persona:**
@@ -356,14 +374,16 @@ Al final de la ventana. Una sola parada del tabulador;
 | Pistas                   | —           | Aparece cuando existe una grabación. Descarga un zip con un archivo por persona, alineados y rellenados a la misma duración.     |
 | Grabaciones              | —           | Abre el diálogo Grabaciones: todas las grabaciones de esta sala, también las anteriores, para descargarlas.                      |
 | Retransmisión en directo | —           | Abre el panel donde escribes los datos de un servidor Icecast y empiezas a retransmitir la llamada hacia fuera.                  |
-| Quién habla              | `W`         | Dice quién habla ahora o ha hablado hace poco, numerados.                                                                        |
+| Quién habla              | `W`         | Dice quién habla ahora o ha hablado hace poco.                                                                                   |
 | Notas compartidas        | `Alt` + `N` | Abre el bloc de notas compartido de esta sala en una pestaña nueva. Solo está si esta instancia tiene la función configurada.    |
 | Ajustes de audio         | —           | Selectores de micrófono y altavoces, procesamiento de voz, voz de alta fidelidad, micrófonos adicionales.                        |
 | Salir                    | —           | Sale de la llamada y vuelve al vestíbulo.                                                                                        |
 
 ## Pie de página
 
-Un enlace al proyecto SonicRoom y el enlace a este manual.
+Un enlace al proyecto SonicRoom, el enlace a este manual y, dentro de una sala, el
+botón **Atajos de teclado (?)**, que abre un diálogo con todos los atajos (igual
+que la tecla `?`).
 
 ---
 
@@ -383,7 +403,8 @@ entrar», porque ese diálogo hay que responderlo primero.
 | `F`   | Abrir el selector de «Emitir audio»                             |
 | `D`   | Atenuado automático activado / desactivado para toda la sala    |
 | `R`   | Iniciar / detener la grabación                                  |
-| `W`   | Quién habla: anuncia a quienes han hablado hace poco, numerados |
+| `W`   | Quién habla: anuncia a quienes han hablado hace poco            |
+| `?`   | Abre el diálogo con todos los atajos de teclado                 |
 | `V`   | Cámara activada / desactivada — **solo en videollamadas**       |
 | `E`   | Vídeo a pantalla completa — **solo en videollamadas**           |
 
@@ -396,13 +417,14 @@ En un Mac, `Alt` es la tecla **Opción** (la que está junto a Comando): todo lo
 de abajo funciona igual con ella, y allí la aplicación llama «Opción» a estos
 atajos.
 
-| Tecla                                      | Acción                                                                                   |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| `Alt` + `1` … `Alt` + `9`                  | Lee los últimos mensajes en voz alta. `1` es el más reciente, `2` el anterior, y así.    |
-| `Alt` + `0`                                | Lee el décimo mensaje más reciente.                                                      |
-| El mismo `Alt` + número dos veces seguidas | Copia ese mensaje al portapapeles.                                                       |
-| `Alt` + `N`                                | Abre las notas compartidas de la sala en una pestaña nueva.                              |
-| `Ctrl` + `Mayús` + `M`                     | Silencia los micrófonos de todos: **solo en salas moderadas**, y solo si tienes permiso. |
+| Tecla                                      | Acción                                                                                                                                                                                             |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Alt` + `1` … `Alt` + `9`                  | Lee los últimos mensajes en voz alta. `1` es el más reciente, `2` el anterior, y así.                                                                                                              |
+| `Alt` + `0`                                | Lee el décimo mensaje más reciente.                                                                                                                                                                |
+| El mismo `Alt` + número dos veces seguidas | Copia ese mensaje al portapapeles.                                                                                                                                                                 |
+| `Alt` + `N`                                | Abre las notas compartidas de la sala en una pestaña nueva.                                                                                                                                        |
+| `Ctrl` + `Mayús` + `M`                     | Silencia los micrófonos de todos: **solo en salas moderadas**, y solo si tienes permiso.                                                                                                           |
+| `Ctrl` + `Alt` + `M`                       | Monitorear tu audio (te oyes con tu nivel de micrófono) / dejarlo. En un Mac, `Ctrl` + `Opción` + `M`; con VoiceOver activo esa combinación es suya, así que usa la opción de tu fila en la lista. |
 
 La relectura con `Alt` + número es el único conjunto de atajos que **también
 funciona mientras escribes en el cuadro de chat**, y funciona esté el panel
@@ -460,9 +482,10 @@ distinguirse del habla.
 
 **«Quién habla» (`W`).** Las voces van y vienen y un lector de pantalla no puede
 seguirlas. Pulsa `W` y SonicRoom nombra a quienes hablan ahora o han hablado hace
-poco, numerados: «1. Ana, 2. Luis, 3. Marta», del más reciente al más antiguo. Los
-mismos números aparecen un momento en sus fichas, así que quien esté a tu lado ve
-la misma lista.
+poco: «Han hablado: Ana, Luis, Marta», del más reciente al más antiguo. Cuenta
+la última vez que se oyó a cada uno, así que alguien que no para de hablar (o un
+micro abierto que mete eco) sale siempre el primero. Sus fichas muestran un
+momento el número de orden, así que quien esté a tu lado ve la misma lista.
 
 ---
 
@@ -910,6 +933,11 @@ la llave de la barra de vídeo. Se guarda solo en este navegador.
 | El mismo `Alt` + número dos veces         | Copiar ese mensaje                                            |
 | `Alt` + `N`                               | Notas compartidas en una pestaña nueva                        |
 | `Ctrl` + `Mayús` + `M`                    | Silenciar a todos (salas moderadas)                           |
+| `Ctrl` + `Alt` + `M`                      | Monitorear tu audio                                           |
+| `?`                                       | Diálogo de atajos de teclado                                  |
+| En la lista: `1`…`9`, `0`, `º`            | Volumen de esa persona (10–90 %, 100 %, 0 %)                  |
+| En la lista: `Ctrl` + `M`                 | Silenciar a esa persona para ti                               |
+| En la lista: `Ctrl` + `Mayús` + `M`       | Silenciarla para todos (salas moderadas)                      |
 | `Tab` / `Mayús` + `Tab`                   | Entre las partes de la aplicación                             |
 | `Izquierda` / `Derecha`                   | Recorrer una barra; cambiar un deslizador                     |
 | `Arriba` / `Abajo`                        | Recorrer una lista                                            |

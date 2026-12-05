@@ -272,10 +272,24 @@ for example:
 
 The pieces you may hear are: _you_, _text only_ (joined without a microphone),
 _muted_, _speaking_, _sharing video_, _sharing screen_, _pinned_, _muted by you_,
-and a vote count when a vote to remove that person is running.
+_monitoring your audio_ (on your own row, while you hear yourself), and a vote count when a vote to remove that person is running.
 
 Press `Enter` on a row to open that person's options. This replaces the list with
 a second list, and `Escape` or `Backspace` brings you back.
+
+**Shortcuts on the selected person.** Without opening their options, while on a
+row:
+
+- The number keys set their volume (for you only): `1` is 10 %, `2` is 20 %, …
+  `9` is 90 % and `0` is 100 %. The key left of `1` (`` ` `` on a US keyboard,
+  `º` on a Spanish one) sets 0 %. On your own row they set your microphone level.
+- `Ctrl` + `M` mutes or unmutes them **for you only**.
+- `Ctrl` + `Shift` + `M` mutes them **for everyone** — moderated rooms only, and
+  only if you may. Outside the list the same chord mutes the whole room; inside
+  it, it acts on the selected person only.
+
+They work the same inside that person's options. They read the physical keys,
+so any keyboard layout works.
 
 ## Participant options
 
@@ -286,6 +300,10 @@ What you find here depends on whose row you opened.
 - **Your microphone level** — a slider. `Left`/`Right` to change, `Home`/`End`
   for minimum and maximum. This is a boost applied before your voice leaves your
   machine, so it changes what everyone hears.
+- **Monitor my audio** / **Stop monitoring my audio** — you hear yourself, at
+  the microphone level you set, until you turn it off (or leave the room). Use
+  headphones: on speakers it feeds back. Muting or deafening silences it too.
+  Shortcut: `Ctrl` + `Alt` + `M`.
 - **Describe my video** and **Pin my video** — video calls only.
 
 **On somebody else's row:**
@@ -338,14 +356,16 @@ order:
 | Tracks          | —           | Appears once a recording exists. Downloads a zip with one file per person, all aligned and padded to the same length. |
 | Recordings      | —           | Opens the Recordings dialog: every recording of this room, including earlier ones, to download.                       |
 | Live streaming  | —           | Opens the panel where you type an Icecast server's details and start streaming the call out to it.                    |
-| Who's talking   | `W`         | Says who is talking now or talked recently, numbered.                                                                 |
+| Who's talking   | `W`         | Says who is talking now or talked recently.                                                                           |
 | Shared notes    | `Alt` + `N` | Opens this room's shared notepad in a new tab. Only present if this instance has the feature configured.              |
 | Audio settings  | —           | Microphone and speaker pickers, voice processing, hi-fi voice, extra microphones.                                     |
 | Leave           | —           | Leaves the call and returns to the lobby.                                                                             |
 
 ## Footer
 
-A link back to the SonicRoom project, and the link to this manual.
+A link back to the SonicRoom project, the link to this manual and, inside a room,
+the **Keyboard shortcuts (?)** button, which opens a dialog listing every
+shortcut (as does the `?` key).
 
 ---
 
@@ -358,16 +378,17 @@ answered first.
 
 ## Single letters
 
-| Key | Action                                              |
-| --- | --------------------------------------------------- |
-| `M` | Mute / unmute your microphone                       |
-| `A` | Start / stop sharing screen or tab audio            |
-| `F` | Open the "Stream audio" picker                      |
-| `D` | Auto-ducking on / off for the whole room            |
-| `R` | Start / stop recording                              |
-| `W` | Who's talking — announces recent speakers, numbered |
-| `V` | Camera on / off — **video calls only**              |
-| `E` | Video full screen on / off — **video calls only**   |
+| Key | Action                                            |
+| --- | ------------------------------------------------- |
+| `M` | Mute / unmute your microphone                     |
+| `A` | Start / stop sharing screen or tab audio          |
+| `F` | Open the "Stream audio" picker                    |
+| `D` | Auto-ducking on / off for the whole room          |
+| `R` | Start / stop recording                            |
+| `W` | Who's talking — announces recent speakers         |
+| `?` | Open the dialog listing every keyboard shortcut   |
+| `V` | Camera on / off — **video calls only**            |
+| `E` | Video full screen on / off — **video calls only** |
 
 `V` and `E` do nothing in an audio call, so those letters stay free there.
 
@@ -376,13 +397,14 @@ answered first.
 On a Mac, `Alt` means the **Option** key (the one next to Command) — everything
 below works the same with it, and the app labels these shortcuts "Option" there.
 
-| Key                                    | Action                                                                             |
-| -------------------------------------- | ---------------------------------------------------------------------------------- |
-| `Alt` + `1` … `Alt` + `9`              | Read the last messages aloud. `1` is the newest, `2` the one before it, and so on. |
-| `Alt` + `0`                            | Read the tenth most recent message.                                                |
-| The same `Alt` + number twice, quickly | Copy that message to the clipboard.                                                |
-| `Alt` + `N`                            | Open this room's shared notes in a new tab.                                        |
-| `Ctrl` + `Shift` + `M`                 | Mute everyone's microphones — **moderated rooms only**, and only if you may.       |
+| Key                                    | Action                                                                                                                                                                                                        |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Alt` + `1` … `Alt` + `9`              | Read the last messages aloud. `1` is the newest, `2` the one before it, and so on.                                                                                                                            |
+| `Alt` + `0`                            | Read the tenth most recent message.                                                                                                                                                                           |
+| The same `Alt` + number twice, quickly | Copy that message to the clipboard.                                                                                                                                                                           |
+| `Alt` + `N`                            | Open this room's shared notes in a new tab.                                                                                                                                                                   |
+| `Ctrl` + `Shift` + `M`                 | Mute everyone's microphones — **moderated rooms only**, and only if you may.                                                                                                                                  |
+| `Ctrl` + `Alt` + `M`                   | Monitor your own audio (hear yourself at your mic level) on / off. On a Mac it is `Ctrl` + `Option` + `M`; with VoiceOver running that chord belongs to VoiceOver, so use the option on your own row instead. |
 
 The `Alt` + number readback is the one set of shortcuts that **also works while
 you are typing in the chat box**, and it works whether the chat panel is open or
@@ -437,9 +459,10 @@ them — and they are designed to be distinguishable from speech.
 
 **"Who's talking" (`W`).** Voices come and go and a screen reader cannot follow
 them. Press `W` and SonicRoom names the people who are talking now or talked in
-the last little while, numbered "1. Ana, 2. Luis, 3. Marta" — most recent first.
-The same numbers appear briefly on their tiles, so a sighted person next to you
-sees the same list.
+the last little while — "Recent speakers: Ana, Luis, Marta", most recent first.
+It counts the last moment each person was heard, so someone who never stops (or
+an open mic feeding echo) always comes first. Their tiles briefly show their
+place in the order, so a sighted person next to you sees the same list.
 
 ---
 
@@ -849,32 +872,37 @@ video toolbar. It is kept in this browser only.
 
 # One-page key reference
 
-| Key                                  | Action                                   |
-| ------------------------------------ | ---------------------------------------- |
-| `M`                                  | Mute / unmute                            |
-| `A`                                  | Share / stop sharing screen or tab audio |
-| `F`                                  | Stream audio — open the source picker    |
-| `D`                                  | Auto-ducking on / off (whole room)       |
-| `R`                                  | Start / stop recording                   |
-| `W`                                  | Who's talking                            |
-| `V`                                  | Camera on / off (video calls)            |
-| `E`                                  | Video full screen (video calls)          |
-| `Alt` + `1`…`9`, `0`                 | Read the last ten messages, newest first |
-| Same `Alt` + number twice            | Copy that message                        |
-| `Alt` + `N`                          | Shared notes in a new tab                |
-| `Ctrl` + `Shift` + `M`               | Mute everyone (moderated rooms)          |
-| `Tab` / `Shift` + `Tab`              | Between parts of the app                 |
-| `Left` / `Right`                     | Along a toolbar; change a slider         |
-| `Up` / `Down`                        | Through a list                           |
-| `Home` / `End`                       | First / last; minimum / maximum          |
-| `Enter` / `Space`                    | Activate                                 |
-| `Escape`                             | Close panel, dialog or full screen       |
-| `Backspace`                          | Back out of options; up a folder         |
-| `Enter` in the message box           | Send                                     |
-| `Shift` + `Enter` in the message box | New line                                 |
-| `Ctrl` / `Cmd` + `C` on a message    | Copy it                                  |
-| `NVDA` + `Space`                     | NVDA: browse mode ↔ focus mode           |
-| `JAWS key` + `Z`                     | JAWS: Virtual Cursor off / on            |
-| `Caps Lock` + `Space`                | Narrator: Scan Mode off / on             |
-| `Left` + `Right` together            | VoiceOver: Quick Nav off / on            |
-| `Orca Modifier` + `A`                | Orca: browse mode ↔ focus mode           |
+| Key                                  | Action                                     |
+| ------------------------------------ | ------------------------------------------ |
+| `M`                                  | Mute / unmute                              |
+| `A`                                  | Share / stop sharing screen or tab audio   |
+| `F`                                  | Stream audio — open the source picker      |
+| `D`                                  | Auto-ducking on / off (whole room)         |
+| `R`                                  | Start / stop recording                     |
+| `W`                                  | Who's talking                              |
+| `V`                                  | Camera on / off (video calls)              |
+| `E`                                  | Video full screen (video calls)            |
+| `Alt` + `1`…`9`, `0`                 | Read the last ten messages, newest first   |
+| Same `Alt` + number twice            | Copy that message                          |
+| `Alt` + `N`                          | Shared notes in a new tab                  |
+| `Ctrl` + `Shift` + `M`               | Mute everyone (moderated rooms)            |
+| `Ctrl` + `Alt` + `M`                 | Monitor your own audio                     |
+| `?`                                  | Keyboard shortcuts dialog                  |
+| In the list: `1`…`9`, `0`, `` ` ``   | That person's volume (10–90 %, 100 %, 0 %) |
+| In the list: `Ctrl` + `M`            | Mute that person for you                   |
+| In the list: `Ctrl` + `Shift` + `M`  | Mute them for everyone (moderated rooms)   |
+| `Tab` / `Shift` + `Tab`              | Between parts of the app                   |
+| `Left` / `Right`                     | Along a toolbar; change a slider           |
+| `Up` / `Down`                        | Through a list                             |
+| `Home` / `End`                       | First / last; minimum / maximum            |
+| `Enter` / `Space`                    | Activate                                   |
+| `Escape`                             | Close panel, dialog or full screen         |
+| `Backspace`                          | Back out of options; up a folder           |
+| `Enter` in the message box           | Send                                       |
+| `Shift` + `Enter` in the message box | New line                                   |
+| `Ctrl` / `Cmd` + `C` on a message    | Copy it                                    |
+| `NVDA` + `Space`                     | NVDA: browse mode ↔ focus mode             |
+| `JAWS key` + `Z`                     | JAWS: Virtual Cursor off / on              |
+| `Caps Lock` + `Space`                | Narrator: Scan Mode off / on               |
+| `Left` + `Right` together            | VoiceOver: Quick Nav off / on              |
+| `Orca Modifier` + `A`                | Orca: browse mode ↔ focus mode             |

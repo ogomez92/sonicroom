@@ -19,6 +19,7 @@ import {
   ShieldCheck,
   ShieldOff,
   MicOff as MicOffIcon,
+  Headphones,
 } from "lucide-react";
 import { isPinned, type PeerState, type PinnedVideo } from "../stores/room";
 import { m } from "../paraglide/messages.js";
@@ -32,6 +33,10 @@ interface ParticipantListProps {
   hasMic: boolean;
   micGain: number;
   onMicGainChange?: (gain: number) => void;
+  // Self-monitor (hear our own processed mic). Offered on the self row while we
+  // have a mic.
+  selfMonitor?: boolean;
+  onSelfMonitorChange?: (on: boolean) => void;
   onVolumeChange: (peerId: string, volume: number) => void;
   onLocalMuteChange: (peerId: string, muted: boolean) => void;
   // Vote-to-kick is offered (public room with 3+ votable people). Per-peer
@@ -87,6 +92,98 @@ function getInitials(name: string): string {
     .slice(0, 2);
 }
 
+// Number-row quick levels: 1..9 → 10..90 %, 0 → 100 %, and the key left of 1
+// (º on a Spanish keyboard, ` on a US one, ² on AZERTY — all `Backquote`) → 0 %.
+// Matched on the PHYSICAL key so it works on every layout (AZERTY digits need
+// Shift to produce a digit character).
+export function quickLevelForKey(code: string): number | null {
+  if (code === "Backquote") return 0;
+  const digit = /^(?:Digit|Numpad)([0-9])$/.exec(code)?.[1];
+  if (digit == null) return null;
+  return digit === "0" ? 1 : Number(digit) / 10;
+}
+
+// Everything the per-person quick keys need — shared by the participant list
+// (acting on the highlighted row) and that person's options view.
+interface QuickKeyContext {
+  peer: PeerState;
+  isSelf: boolean;
+  hasMic: boolean;
+  onMicGainChange?: (gain: number) => void;
+  onVolumeChange: (peerId: string, volume: number) => void;
+  onLocalMuteChange: (peerId: string, muted: boolean) => void;
+  moderated: boolean;
+  isAdmin: boolean;
+  canMutePeer: boolean;
+  onMutePeer?: (peerId: string) => void;
+  announce: (message: string) => void;
+}
+
+/**
+ * Per-person shortcuts on the participant list (and inside a person's options):
+ *  - 1..9 / 0 / the key left of 1: that person's volume to 10..90 / 100 / 0 %
+ *    (our own row: the mic level).
+ *  - Ctrl+M: mute / unmute that person for me.
+ *  - Ctrl+Shift+M: mute that person for everyone (moderated rooms, if allowed).
+ *    Handled HERE, and stopped, so the window-level Ctrl+Shift+M ("mute
+ *    everyone") doesn't fire too while a person is selected.
+ * Returns true when the key was consumed.
+ */
+function handleQuickKey(e: KeyboardEvent<HTMLElement>, ctx: QuickKeyContext): boolean {
+  const { peer, isSelf, announce } = ctx;
+  const name = peer.displayName;
+  if (e.altKey || e.metaKey) return false;
+
+  if (e.ctrlKey && e.code === "KeyM") {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.shiftKey) {
+      const target = !isSelf && !peer.isMusic && !peer.isMicStream;
+      if (
+        !ctx.moderated ||
+        !ctx.canMutePeer ||
+        !ctx.onMutePeer ||
+        !target ||
+        (peer.isAdmin && !ctx.isAdmin)
+      ) {
+        announce(m.announce_not_allowed());
+      } else if (peer.isMuted) {
+        announce(m.announce_already_muted({ name }));
+      } else {
+        ctx.onMutePeer(peer.peerId);
+      }
+      return true;
+    }
+    if (isSelf) return true; // nothing to mute "for me" on our own row
+    const next = !peer.localMuted;
+    ctx.onLocalMuteChange(peer.peerId, next);
+    announce(next ? m.announce_local_muted({ name }) : m.announce_local_unmuted({ name }));
+    return true;
+  }
+
+  if (e.ctrlKey) return false;
+  const level = quickLevelForKey(e.code);
+  if (level == null) return false;
+  e.preventDefault();
+  e.stopPropagation();
+  if (isSelf) {
+    if (!ctx.hasMic || !ctx.onMicGainChange) return true;
+    ctx.onMicGainChange(level);
+    announce(
+      m.participants_level_value({ label: m.card_your_mic_level(), percent: toPercent(level) }),
+    );
+  } else {
+    ctx.onVolumeChange(peer.peerId, level);
+    announce(
+      m.participants_level_value({
+        label: m.card_volume_for({ name }),
+        percent: toPercent(level),
+      }),
+    );
+  }
+  return true;
+}
+
 /**
  * Two-level, keyboard-navigable participants UI (replaces the old per-card grid
  * of inline volume + kick controls):
@@ -105,6 +202,8 @@ export function ParticipantList({
   hasMic,
   micGain,
   onMicGainChange,
+  selfMonitor = false,
+  onSelfMonitorChange,
   onVolumeChange,
   onLocalMuteChange,
   kickEnabled,
@@ -185,6 +284,7 @@ export function ParticipantList({
     if (textOnly) label += `, ${m.card_text_only()}`;
     else if (peer.isMuted) label += `, ${m.card_muted_fragment()}`;
     if (peer.isSpeaking) label += `, ${m.card_speaking_fragment()}`;
+    if (self && selfMonitor && hasMic) label += `, ${m.participants_monitoring_fragment()}`;
     // Video-room status (false everywhere in an audio room).
     if (peer.hasVideo) label += `, ${m.participants_sharing_video()}`;
     if (peer.hasScreen) label += `, ${m.participants_sharing_screen()}`;
@@ -203,9 +303,25 @@ export function ParticipantList({
     return label;
   };
 
+  const quickCtx = (peer: PeerState): QuickKeyContext => ({
+    peer,
+    isSelf: isSelf(peer.peerId),
+    hasMic,
+    onMicGainChange,
+    onVolumeChange,
+    onLocalMuteChange,
+    moderated,
+    isAdmin,
+    canMutePeer,
+    onMutePeer,
+    announce,
+  });
+
   const onListKeyDown = (e: KeyboardEvent<HTMLUListElement>) => {
     if (rows.length === 0) return;
     const last = rows.length - 1;
+    const current = activeIdx >= 0 ? rows[activeIdx] : undefined;
+    if (current && handleQuickKey(e, quickCtx(current))) return;
     switch (e.key) {
       case "ArrowDown":
         e.preventDefault();
@@ -244,6 +360,9 @@ export function ParticipantList({
         hasMic={hasMic}
         micGain={micGain}
         onMicGainChange={onMicGainChange}
+        selfMonitor={selfMonitor}
+        onSelfMonitorChange={onSelfMonitorChange}
+        quickKeys={quickCtx(openPeer)}
         onVolumeChange={onVolumeChange}
         onLocalMuteChange={onLocalMuteChange}
         showKick={
@@ -379,6 +498,11 @@ export function ParticipantList({
                   />
                 )}
               </span>
+              {self && selfMonitor && hasMic && (
+                <span className="truncate text-xs text-sonic-accent">
+                  {m.participants_monitoring_fragment()}
+                </span>
+              )}
               {(peer.localMuted || flaggedForKick) && (
                 <span className="truncate text-xs text-sonic-400">
                   {peer.localMuted && m.participants_muted_fragment()}
@@ -436,6 +560,10 @@ interface ParticipantOptionsProps {
   hasMic: boolean;
   micGain: number;
   onMicGainChange?: (gain: number) => void;
+  selfMonitor: boolean;
+  onSelfMonitorChange?: (on: boolean) => void;
+  // The same per-person quick keys as the list (volume digits, Ctrl+M, …).
+  quickKeys: QuickKeyContext;
   onVolumeChange: (peerId: string, volume: number) => void;
   onLocalMuteChange: (peerId: string, muted: boolean) => void;
   showKick: boolean;
@@ -503,6 +631,9 @@ function ParticipantOptions({
   hasMic,
   micGain,
   onMicGainChange,
+  selfMonitor,
+  onSelfMonitorChange,
+  quickKeys,
   onVolumeChange,
   onLocalMuteChange,
   showKick,
@@ -577,6 +708,20 @@ function ParticipantOptions({
           percent: toPercent(micGain),
         }),
       });
+      // Hear yourself (at the mic level above) until switched off. The label
+      // carries the state, like Mute/Unmute.
+      if (onSelfMonitorChange) {
+        opts.push({
+          id: "self-monitor",
+          kind: "toggle",
+          ariaLabel: selfMonitor ? m.participants_monitor_off() : m.participants_monitor_on(),
+          activate: () => {
+            const next = !selfMonitor;
+            onSelfMonitorChange(next);
+            announce(next ? m.announce_monitor_on() : m.announce_monitor_off());
+          },
+        });
+      }
     }
     pushPin("camera");
     if (onDescribeVideo && peer.hasVideo) {
@@ -730,6 +875,7 @@ function ParticipantOptions({
   };
 
   const onListKeyDown = (e: KeyboardEvent<HTMLUListElement>) => {
+    if (handleQuickKey(e, quickKeys)) return;
     if (opts.length === 0) return;
     const last = opts.length - 1;
     const active = opts[Math.min(activeIdx, last)];
@@ -827,6 +973,7 @@ function ParticipantOptions({
           {opts.map((opt, i) => {
             const isActive = i === activeIdx;
             const muteOn = opt.id === "mute" && peer.localMuted;
+            const monitorOn = opt.id === "self-monitor" && selfMonitor;
             const kickOn = opt.id === "kick" && peer.iVotedKick;
             const removeCaster = opt.id === "remove-caster";
             const stopStream = opt.id === "stop-stream";
@@ -858,7 +1005,7 @@ function ParticipantOptions({
                     ? "bg-red-600 text-white"
                     : pinOn
                       ? "bg-sonic-accent/20 text-sonic-accent"
-                      : muteOn
+                      : muteOn || monitorOn
                         ? "bg-sonic-accent/20 text-sonic-accent"
                         : destructive
                           ? isActive
@@ -900,6 +1047,13 @@ function ParticipantOptions({
                     )}
                     <span className="truncate">
                       {muteOn ? m.participants_unmute({ name }) : m.participants_mute({ name })}
+                    </span>
+                  </>
+                ) : opt.id === "self-monitor" ? (
+                  <>
+                    <Headphones className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">
+                      {selfMonitor ? m.participants_monitor_off() : m.participants_monitor_on()}
                     </span>
                   </>
                 ) : removeCaster ? (

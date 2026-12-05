@@ -1774,10 +1774,12 @@ export function useMediasoup() {
 
   const toggleDeafen = useCallback(() => {
     store.getState().setDeafened(!store.getState().isDeafened);
+    // Deafen silences our self-monitor too (and un-deafen brings it back).
+    graph.applySelfMonitor();
     // Recompute every peer's gain so un-deafen restores per-peer volume (and
     // any active music duck) instead of resetting everyone to 1.
     registry.rampAll();
-  }, [store, registry]);
+  }, [store, registry, graph]);
 
   // Flip the room-wide auto-ducking toggle. Fire-and-forget: the server echoes
   // `ducking-changed` to everyone (us included), which is what applies it.
@@ -2189,6 +2191,10 @@ export function useMediasoup() {
   // Live mic-gain control: persists the value and ramps the outgoing gain node.
   const setMicGain = useCallback((gain: number) => graph.setMicGain(gain), [graph]);
 
+  // Self-monitor: hear our own processed mic (at the mic level we set) until
+  // turned off. Session-only; reset on leave.
+  const setSelfMonitor = useCallback((on: boolean) => graph.setSelfMonitor(on), [graph]);
+
   // Live local-monitor volume for the file/URL stream: persists the value and
   // ramps the monitor gain node. Only changes what the streamer hears — the
   // produced track (fileDest) everyone else consumes is untouched.
@@ -2423,6 +2429,7 @@ export function useMediasoup() {
     setPeerVolume,
     setPeerLocalMute,
     setMicGain,
+    setSelfMonitor,
     setStreamMonitorVolume,
     sendChatMessage,
     announceSpeakers,

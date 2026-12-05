@@ -350,6 +350,10 @@ interface RoomState {
   // level. Persisted across streams and reloads (default 0.5). The actual gain
   // node lives in the media hook.
   streamMonitorVolume: number;
+  // Self-monitoring: hear our own processed mic (post mic-gain + limiter) in our
+  // own speakers, so the level we set is the level we hear. Session-only (off on
+  // join and on leave) — a forgotten monitor is loud feedback with open speakers.
+  selfMonitor: boolean;
   // Outgoing (send-side) mic gain applied before the track reaches peers/SFU,
   // 0–MAX_MIC_GAIN. 1 = unity (raw mic). Lets a quiet/cheap mic be boosted for
   // everyone, independent of each listener's per-peer playback volume.
@@ -496,6 +500,7 @@ interface RoomState {
   setHasMic: (hasMic: boolean) => void;
   setMuted: (muted: boolean) => void;
   setDeafened: (deafened: boolean) => void;
+  setSelfMonitor: (selfMonitor: boolean) => void;
   setPttActive: (active: boolean) => void;
   togglePushToTalk: () => void;
   setDuckingEnabled: (enabled: boolean) => void;
@@ -589,6 +594,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
   fileStreamName: null,
   fileStreamPlaying: false,
   streamMonitorVolume: loadStreamMonitorVolume(),
+  selfMonitor: false,
   micGain: loadMicGain(),
   micDeviceId: loadString(MIC_DEVICE_KEY),
   speakerDeviceId: loadString(SPEAKER_DEVICE_KEY),
@@ -659,6 +665,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
   setHasMic: (hasMic) => set({ hasMic }),
   setMuted: (isMuted) => set({ isMuted }),
   setDeafened: (isDeafened) => set({ isDeafened }),
+  setSelfMonitor: (selfMonitor) => set({ selfMonitor }),
   setPttActive: (pttActive) => set({ pttActive }),
   togglePushToTalk: () => set((s) => ({ isPushToTalk: !s.isPushToTalk })),
   setDuckingEnabled: (duckingEnabled) => set({ duckingEnabled }),
@@ -1027,6 +1034,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
       hasMic: true,
       isMuted: false,
       isDeafened: false,
+      selfMonitor: false,
       isPushToTalk: false,
       pttActive: false,
       duckingEnabled: true,

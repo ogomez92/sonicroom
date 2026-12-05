@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { rms, pushRecentSpeaker, nextSpeaking } from "./speaking-detector";
+import { rms, rankRecentSpeakers, formatSpeakerList, nextSpeaking } from "./speaking-detector";
 
 describe("rms", () => {
   it("is 0 for silence", () => {
@@ -17,18 +17,43 @@ describe("rms", () => {
   });
 });
 
-describe("pushRecentSpeaker", () => {
-  it("prepends a new speaker", () => {
-    expect(pushRecentSpeaker([], "a", 12)).toEqual(["a"]);
-    expect(pushRecentSpeaker(["a"], "b", 12)).toEqual(["b", "a"]);
+describe("rankRecentSpeakers", () => {
+  const all = () => true;
+
+  it("orders by the last time each was heard, newest first", () => {
+    const loud = new Map([
+      ["a", 100],
+      ["b", 300],
+      ["c", 200],
+    ]);
+    expect(rankRecentSpeakers(loud, all, 3)).toEqual(["b", "c", "a"]);
   });
 
-  it("moves an existing speaker to the front (dedupe)", () => {
-    expect(pushRecentSpeaker(["a", "b", "c"], "c", 12)).toEqual(["c", "a", "b"]);
+  it("keeps a non-stop talker at the top (the open-mic case W used to drop)", () => {
+    // "omar" started long ago and never stopped: last loud = now.
+    const loud = new Map([
+      ["marco", 900],
+      ["ricardo", 950],
+      ["jose", 980],
+      ["omar", 1000],
+    ]);
+    expect(rankRecentSpeakers(loud, all, 3)).toEqual(["omar", "jose", "ricardo"]);
   });
 
-  it("truncates to the keep cap", () => {
-    expect(pushRecentSpeaker(["b", "c"], "a", 2)).toEqual(["a", "b"]);
+  it("skips people who have left and caps to max", () => {
+    const loud = new Map([
+      ["a", 3],
+      ["gone", 4],
+      ["b", 2],
+      ["c", 1],
+    ]);
+    expect(rankRecentSpeakers(loud, (k) => k !== "gone", 2)).toEqual(["a", "b"]);
+  });
+});
+
+describe("formatSpeakerList", () => {
+  it("lists names most recent first, comma-separated, without numbers", () => {
+    expect(formatSpeakerList(["Marco", "Ricardo", "Jose"])).toBe("Marco, Ricardo, Jose");
   });
 });
 

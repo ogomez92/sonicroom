@@ -675,11 +675,29 @@ opciones de este participante</p>
 <p>Los fragmentos que puedes oír son: <em>tú</em>, <em>solo texto</em>
 (entró sin micrófono), <em>silenciado</em>, <em>hablando</em>,
 <em>compartiendo vídeo</em>, <em>compartiendo pantalla</em>,
-<em>fijado</em>, <em>silenciado por ti</em>, y un recuento de votos
-cuando hay una votación en marcha para expulsar a esa persona.</p>
+<em>fijado</em>, <em>silenciado por ti</em>, <em>monitoreando tu
+audio</em> (en tu propia fila, mientras te escuchas), y un recuento de
+votos cuando hay una votación en marcha para expulsar a esa persona.</p>
 <p>Pulsa <code>Enter</code> sobre una fila para abrir las opciones de
 esa persona. Eso sustituye la lista por una segunda lista, y
 <code>Escape</code> o <code>Retroceso</code> te devuelve.</p>
+<p><strong>Atajos sobre la persona seleccionada.</strong> Sin abrir sus
+opciones, estando sobre una fila:</p>
+<ul>
+<li>Los números ponen su volumen (solo para ti): <code>1</code> al 10 %,
+<code>2</code> al 20 %, … <code>9</code> al 90 % y <code>0</code> al 100
+%. La tecla a la izquierda del <code>1</code> (<code>º</code> en un
+teclado español) lo pone al 0 %. Sobre tu propia fila cambian tu nivel
+de micrófono.</li>
+<li><code>Ctrl</code> + <code>M</code> la silencia o reactiva
+<strong>solo para ti</strong>.</li>
+<li><code>Ctrl</code> + <code>Mayús</code> + <code>M</code> la silencia
+<strong>para todos</strong> — solo en salas moderadas y si tienes
+permiso. Fuera de la lista, la misma combinación silencia a toda la
+sala; dentro de la lista actúa solo sobre la persona seleccionada.</li>
+</ul>
+<p>Sirven igual dentro de sus opciones. Lee las teclas físicas, así que
+funcionan con cualquier distribución de teclado.</p>
 <h2 id="opciones-de-participante">Opciones de participante</h2>
 <p>Lo que encuentras aquí depende de la fila que hayas abierto.</p>
 <p><strong>En tu propia fila:</strong></p>
@@ -689,6 +707,12 @@ esa persona. Eso sustituye la lista por una segunda lista, y
 <code>Inicio</code>/<code>Fin</code> para el mínimo y el máximo. Es una
 ganancia que se aplica antes de que tu voz salga de tu equipo, así que
 cambia lo que oye todo el mundo.</li>
+<li><strong>Monitorear mi audio</strong> / <strong>Dejar de monitorear
+mi audio</strong> — te oyes a ti mismo, con el nivel de micrófono que
+hayas puesto, hasta que lo quitas (o sales de la sala). Usa auriculares:
+con altavoces se acopla. Si te silencias o ensordeces, el monitoreo
+calla también. Atajo: <code>Ctrl</code> + <code>Alt</code> +
+<code>M</code>.</li>
 <li><strong>Describir mi vídeo</strong> y <strong>Fijar mi
 vídeo</strong> — solo en videollamadas.</li>
 </ul>
@@ -818,7 +842,7 @@ empiezas a retransmitir la llamada hacia fuera.</td>
 <tr class="even">
 <td>Quién habla</td>
 <td><code>W</code></td>
-<td>Dice quién habla ahora o ha hablado hace poco, numerados.</td>
+<td>Dice quién habla ahora o ha hablado hace poco.</td>
 </tr>
 <tr class="odd">
 <td>Notas compartidas</td>
@@ -840,7 +864,9 @@ alta fidelidad, micrófonos adicionales.</td>
 </tbody>
 </table>
 <h2 id="pie-de-página">Pie de página</h2>
-<p>Un enlace al proyecto SonicRoom y el enlace a este manual.</p>
+<p>Un enlace al proyecto SonicRoom, el enlace a este manual y, dentro de
+una sala, el botón <strong>Atajos de teclado (?)</strong>, que abre un
+diálogo con todos los atajos (igual que la tecla <code>?</code>).</p>
 <hr />
 <h1 id="todos-los-atajos-de-teclado">Todos los atajos de teclado</h1>
 <p>Funcionan en cualquier punto de la llamada <strong>siempre que el
@@ -883,14 +909,18 @@ diálogo hay que responderlo primero.</p>
 </tr>
 <tr class="even">
 <td><code>W</code></td>
-<td>Quién habla: anuncia a quienes han hablado hace poco, numerados</td>
+<td>Quién habla: anuncia a quienes han hablado hace poco</td>
 </tr>
 <tr class="odd">
+<td><code>?</code></td>
+<td>Abre el diálogo con todos los atajos de teclado</td>
+</tr>
+<tr class="even">
 <td><code>V</code></td>
 <td>Cámara activada / desactivada — <strong>solo en
 videollamadas</strong></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>E</code></td>
 <td>Vídeo a pantalla completa — <strong>solo en
 videollamadas</strong></td>
@@ -905,8 +935,8 @@ que está junto a Comando): todo lo de abajo funciona igual con ella, y
 allí la aplicación llama «Opción» a estos atajos.</p>
 <table>
 <colgroup>
-<col style="width: 32%" />
-<col style="width: 67%" />
+<col style="width: 17%" />
+<col style="width: 82%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -937,6 +967,13 @@ reciente, <code>2</code> el anterior, y así.</td>
 <td><code>Ctrl</code> + <code>Mayús</code> + <code>M</code></td>
 <td>Silencia los micrófonos de todos: <strong>solo en salas
 moderadas</strong>, y solo si tienes permiso.</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl</code> + <code>Alt</code> + <code>M</code></td>
+<td>Monitorear tu audio (te oyes con tu nivel de micrófono) / dejarlo.
+En un Mac, <code>Ctrl</code> + <code>Opción</code> + <code>M</code>; con
+VoiceOver activo esa combinación es suya, así que usa la opción de tu
+fila en la lista.</td>
 </tr>
 </tbody>
 </table>
@@ -1033,10 +1070,12 @@ puerta y cuando una cámara se enciende o se apaga. Son locales — la sala
 no los oye nunca — y están diseñados para distinguirse del habla.</p>
 <p><strong>«Quién habla» (<code>W</code>).</strong> Las voces van y
 vienen y un lector de pantalla no puede seguirlas. Pulsa <code>W</code>
-y SonicRoom nombra a quienes hablan ahora o han hablado hace poco,
-numerados: «1. Ana, 2. Luis, 3. Marta», del más reciente al más antiguo.
-Los mismos números aparecen un momento en sus fichas, así que quien esté
-a tu lado ve la misma lista.</p>
+y SonicRoom nombra a quienes hablan ahora o han hablado hace poco: «Han
+hablado: Ana, Luis, Marta», del más reciente al más antiguo. Cuenta la
+última vez que se oyó a cada uno, así que alguien que no para de hablar
+(o un micro abierto que mete eco) sale siempre el primero. Sus fichas
+muestran un momento el número de orden, así que quien esté a tu lado ve
+la misma lista.</p>
 <hr />
 <h1 id="hablar-y-escuchar">Hablar y escuchar</h1>
 <p><strong>Silénciate</strong> con <code>M</code>, o con el primer botón
@@ -1567,63 +1606,85 @@ navegador.</p>
 <td>Silenciar a todos (salas moderadas)</td>
 </tr>
 <tr class="odd">
+<td><code>Ctrl</code> + <code>Alt</code> + <code>M</code></td>
+<td>Monitorear tu audio</td>
+</tr>
+<tr class="even">
+<td><code>?</code></td>
+<td>Diálogo de atajos de teclado</td>
+</tr>
+<tr class="odd">
+<td>En la lista: <code>1</code>…<code>9</code>, <code>0</code>,
+<code>º</code></td>
+<td>Volumen de esa persona (10–90 %, 100 %, 0 %)</td>
+</tr>
+<tr class="even">
+<td>En la lista: <code>Ctrl</code> + <code>M</code></td>
+<td>Silenciar a esa persona para ti</td>
+</tr>
+<tr class="odd">
+<td>En la lista: <code>Ctrl</code> + <code>Mayús</code> +
+<code>M</code></td>
+<td>Silenciarla para todos (salas moderadas)</td>
+</tr>
+<tr class="even">
 <td><code>Tab</code> / <code>Mayús</code> + <code>Tab</code></td>
 <td>Entre las partes de la aplicación</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Izquierda</code> / <code>Derecha</code></td>
 <td>Recorrer una barra; cambiar un deslizador</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Arriba</code> / <code>Abajo</code></td>
 <td>Recorrer una lista</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Inicio</code> / <code>Fin</code></td>
 <td>Primero / último; mínimo / máximo</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Enter</code> / <code>Espacio</code></td>
 <td>Activar</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Escape</code></td>
 <td>Cerrar panel, diálogo o pantalla completa</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Retroceso</code></td>
 <td>Salir de las opciones; subir una carpeta</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Enter</code> en el cuadro de mensaje</td>
 <td>Enviar</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Mayús</code> + <code>Enter</code> en el cuadro de mensaje</td>
 <td>Salto de línea</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Control</code> / <code>Cmd</code> + <code>C</code> sobre un
 mensaje</td>
 <td>Copiarlo</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>NVDA</code> + <code>Espacio</code></td>
 <td>NVDA: modo exploración ↔︎ modo foco</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>tecla JAWS</code> + <code>Z</code></td>
 <td>JAWS: cursor virtual desactivado / activado</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Bloq Mayús</code> + <code>Espacio</code></td>
 <td>Narrador: modo de exploración desactivado / activado</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Izquierda</code> + <code>Derecha</code> a la vez</td>
 <td>VoiceOver: navegación rápida desactivada / activada</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>modificador de Orca</code> + <code>A</code></td>
 <td>Orca: modo navegación ↔︎ modo foco</td>
 </tr>

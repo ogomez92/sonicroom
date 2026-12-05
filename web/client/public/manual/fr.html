@@ -676,11 +676,30 @@ ouvrir les options de ce participant</p>
 <p>Les fragments possibles sont : <em>vous</em>, <em>texte
 seulement</em> (a rejoint sans micro), <em>micro coupé</em>,
 <em>parle</em>, <em>partage sa vidéo</em>, <em>partage son écran</em>,
-<em>épinglé</em>, <em>coupé par vous</em>, et un décompte de voix quand
-un vote d’exclusion est en cours contre cette personne.</p>
+<em>épinglé</em>, <em>coupé par vous</em>, <em>retour de votre micro
+activé</em> (sur votre propre ligne), et un décompte de voix quand un
+vote d’exclusion est en cours contre cette personne.</p>
 <p>Appuyez sur <code>Entrée</code> sur une ligne pour ouvrir les options
 de cette personne. Cela remplace la liste par une seconde liste, et
 <code>Échap</code> ou <code>Retour arrière</code> vous ramène.</p>
+<p><strong>Raccourcis sur la personne sélectionnée.</strong> Sans ouvrir
+ses options, sur une ligne :</p>
+<ul>
+<li>Les chiffres règlent son volume (pour vous seul) : <code>1</code> à
+10 %, <code>2</code> à 20 %, … <code>9</code> à 90 % et <code>0</code> à
+100 %. La touche à gauche du <code>1</code> (<code>²</code> sur un
+clavier AZERTY) le met à 0 %. Sur votre propre ligne, ils règlent votre
+niveau de micro.</li>
+<li><code>Ctrl</code> + <code>M</code> la coupe ou la réactive
+<strong>pour vous seul</strong>.</li>
+<li><code>Ctrl</code> + <code>Maj</code> + <code>M</code> la coupe
+<strong>pour tout le monde</strong> — salons modérés seulement, et si
+vous y êtes autorisé. Hors de la liste, la même combinaison coupe tout
+le salon ; dans la liste, elle n’agit que sur la personne
+sélectionnée.</li>
+</ul>
+<p>Ils fonctionnent aussi dans ses options. Ils lisent les touches
+physiques : toute disposition de clavier convient.</p>
 <h2 id="options-dun-participant">Options d’un participant</h2>
 <p>Ce que vous y trouvez dépend de la ligne que vous avez ouverte.</p>
 <p><strong>Sur votre propre ligne :</strong></p>
@@ -690,6 +709,12 @@ de cette personne. Cela remplace la liste par une seconde liste, et
 <code>Début</code>/<code>Fin</code> pour le minimum et le maximum. C’est
 un gain appliqué avant que votre voix ne quitte votre machine : cela
 change donc ce que tout le monde entend.</li>
+<li><strong>Écouter mon micro (retour)</strong> / <strong>Arrêter le
+retour de mon micro</strong> — vous vous entendez, au niveau de micro
+réglé, jusqu’à ce que vous l’arrêtiez (ou quittiez le salon). Utilisez
+un casque : avec des haut-parleurs, ça fait du larsen. Couper son micro
+ou se rendre sourd le coupe aussi. Raccourci : <code>Ctrl</code> +
+<code>Alt</code> + <code>M</code>.</li>
 <li><strong>Décrire ma vidéo</strong> et <strong>Épingler ma
 vidéo</strong> — appels vidéo uniquement.</li>
 </ul>
@@ -820,8 +845,7 @@ Icecast et lancez la diffusion de l’appel vers l’extérieur.</td>
 <tr class="even">
 <td>Qui parle</td>
 <td><code>W</code></td>
-<td>Annonce qui parle en ce moment ou vient de parler, avec des
-numéros.</td>
+<td>Annonce qui parle en ce moment ou vient de parler.</td>
 </tr>
 <tr class="odd">
 <td>Notes partagées</td>
@@ -843,7 +867,9 @@ haute-fidélité, micros supplémentaires.</td>
 </tbody>
 </table>
 <h2 id="pied-de-page">Pied de page</h2>
-<p>Un lien vers le projet SonicRoom, et le lien vers ce manuel.</p>
+<p>Un lien vers le projet SonicRoom, le lien vers ce manuel et, dans un
+salon, le bouton <strong>Raccourcis clavier (?)</strong>, qui ouvre la
+liste de tous les raccourcis (comme la touche <code>?</code>).</p>
 <hr />
 <h1 id="tous-les-raccourcis-clavier">Tous les raccourcis clavier</h1>
 <p>Ils fonctionnent partout dans l’appel <strong>tant que le focus
@@ -855,7 +881,7 @@ répondre.</p>
 <table>
 <colgroup>
 <col style="width: 8%" />
-<col style="width: 92%" />
+<col style="width: 91%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -886,15 +912,18 @@ répondre.</p>
 </tr>
 <tr class="even">
 <td><code>W</code></td>
-<td>Qui parle — annonce les dernières personnes à avoir parlé,
-numérotées</td>
+<td>Qui parle — annonce les dernières personnes à avoir parlé</td>
 </tr>
 <tr class="odd">
+<td><code>?</code></td>
+<td>Ouvre la liste de tous les raccourcis clavier</td>
+</tr>
+<tr class="even">
 <td><code>V</code></td>
 <td>Caméra activée / désactivée — <strong>appels vidéo
 uniquement</strong></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>E</code></td>
 <td>Vidéo en plein écran — <strong>appels vidéo uniquement</strong></td>
 </tr>
@@ -909,8 +938,8 @@ fonctionne de la même façon avec elle, et l’application y nomme ces
 raccourcis « Option ».</p>
 <table>
 <colgroup>
-<col style="width: 31%" />
-<col style="width: 68%" />
+<col style="width: 16%" />
+<col style="width: 83%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -941,6 +970,13 @@ raccourcis « Option ».</p>
 <td><code>Ctrl</code> + <code>Maj</code> + <code>M</code></td>
 <td>Coupe les micros de tout le monde : <strong>salons modérés
 seulement</strong>, et si vous y êtes autorisé.</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl</code> + <code>Alt</code> + <code>M</code></td>
+<td>Retour de votre micro (vous vous entendez à votre niveau de micro)
+activé / désactivé. Sur Mac, <code>Ctrl</code> + <code>Option</code> +
+<code>M</code> ; avec VoiceOver actif cette combinaison lui appartient,
+utilisez alors l’option de votre ligne.</td>
 </tr>
 </tbody>
 </table>
@@ -1042,10 +1078,12 @@ distinguer de la parole.</p>
 <p><strong>« Qui parle » (<code>W</code>).</strong> Les voix vont et
 viennent, et un lecteur d’écran ne peut pas les suivre. Appuyez sur
 <code>W</code> et SonicRoom nomme les personnes qui parlent ou viennent
-de parler, numérotées « 1. Ana, 2. Luis, 3. Marta », de la plus récente
-à la plus ancienne. Les mêmes numéros apparaissent brièvement sur leurs
-vignettes, donc une personne voyante à côté de vous voit la même
-liste.</p>
+de parler : « Ont parlé récemment : Ana, Luis, Marta », de la plus
+récente à la plus ancienne. C’est le dernier moment où chacun a été
+entendu qui compte : quelqu’un qui ne s’arrête jamais (ou un micro
+ouvert qui renvoie l’écho) sort toujours en premier. Leurs vignettes
+affichent brièvement leur rang, donc une personne voyante à côté de vous
+voit la même liste.</p>
 <hr />
 <h1 id="parler-et-écouter">Parler et écouter</h1>
 <p><strong>Coupez-vous</strong> avec <code>M</code>, ou le premier
@@ -1596,63 +1634,85 @@ page</h1>
 <td>Couper tous les micros (salons modérés)</td>
 </tr>
 <tr class="odd">
+<td><code>Ctrl</code> + <code>Alt</code> + <code>M</code></td>
+<td>Retour de votre micro</td>
+</tr>
+<tr class="even">
+<td><code>?</code></td>
+<td>Liste des raccourcis clavier</td>
+</tr>
+<tr class="odd">
+<td>Dans la liste : <code>1</code>…<code>9</code>, <code>0</code>,
+<code>²</code></td>
+<td>Volume de cette personne (10–90 %, 100 %, 0 %)</td>
+</tr>
+<tr class="even">
+<td>Dans la liste : <code>Ctrl</code> + <code>M</code></td>
+<td>La couper pour vous</td>
+</tr>
+<tr class="odd">
+<td>Dans la liste : <code>Ctrl</code> + <code>Maj</code> +
+<code>M</code></td>
+<td>La couper pour tout le monde (salons modérés)</td>
+</tr>
+<tr class="even">
 <td><code>Tab</code> / <code>Maj</code> + <code>Tab</code></td>
 <td>D’une partie de l’application à l’autre</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Gauche</code> / <code>Droite</code></td>
 <td>Parcourir une barre ; régler un curseur</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Haut</code> / <code>Bas</code></td>
 <td>Parcourir une liste</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Début</code> / <code>Fin</code></td>
 <td>Premier / dernier ; minimum / maximum</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Entrée</code> / <code>Espace</code></td>
 <td>Activer</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Échap</code></td>
 <td>Fermer un panneau, une boîte de dialogue ou le plein écran</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Retour arrière</code></td>
 <td>Sortir des options ; remonter d’un dossier</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Entrée</code> dans la zone de saisie</td>
 <td>Envoyer</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Maj</code> + <code>Entrée</code> dans la zone de saisie</td>
 <td>Retour à la ligne</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Ctrl</code> / <code>Cmd</code> + <code>C</code> sur un
 message</td>
 <td>Le copier</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>NVDA</code> + <code>Espace</code></td>
 <td>NVDA : mode navigation ↔︎ mode formulaire</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>touche JAWS</code> + <code>Z</code></td>
 <td>JAWS : curseur virtuel désactivé / activé</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Verr. Maj</code> + <code>Espace</code></td>
 <td>Narrateur : mode Scan désactivé / activé</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Gauche</code> + <code>Droite</code> ensemble</td>
 <td>VoiceOver : navigation rapide désactivée / activée</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>modificateur Orca</code> + <code>A</code></td>
 <td>Orca : mode navigation ↔︎ mode focus</td>
 </tr>

@@ -291,12 +291,27 @@ instant, par exemple :
 
 Les fragments possibles sont : _vous_, _texte seulement_ (a rejoint sans micro),
 _micro coupé_, _parle_, _partage sa vidéo_, _partage son écran_, _épinglé_,
-_coupé par vous_, et un décompte de voix quand un vote d'exclusion est en cours
+_coupé par vous_, _retour de votre micro activé_ (sur votre propre ligne), et un décompte de voix quand un vote d'exclusion est en cours
 contre cette personne.
 
 Appuyez sur `Entrée` sur une ligne pour ouvrir les options de cette personne.
 Cela remplace la liste par une seconde liste, et `Échap` ou `Retour arrière` vous
 ramène.
+
+**Raccourcis sur la personne sélectionnée.** Sans ouvrir ses options, sur une
+ligne :
+
+- Les chiffres règlent son volume (pour vous seul) : `1` à 10 %, `2` à 20 %, …
+  `9` à 90 % et `0` à 100 %. La touche à gauche du `1` (`²` sur un clavier
+  AZERTY) le met à 0 %. Sur votre propre ligne, ils règlent votre niveau de micro.
+- `Ctrl` + `M` la coupe ou la réactive **pour vous seul**.
+- `Ctrl` + `Maj` + `M` la coupe **pour tout le monde** — salons modérés
+  seulement, et si vous y êtes autorisé. Hors de la liste, la même combinaison
+  coupe tout le salon ; dans la liste, elle n'agit que sur la personne
+  sélectionnée.
+
+Ils fonctionnent aussi dans ses options. Ils lisent les touches physiques : toute
+disposition de clavier convient.
 
 ## Options d'un participant
 
@@ -308,6 +323,11 @@ Ce que vous y trouvez dépend de la ligne que vous avez ouverte.
   `Début`/`Fin` pour le minimum et le maximum. C'est un gain appliqué avant que
   votre voix ne quitte votre machine : cela change donc ce que tout le monde
   entend.
+- **Écouter mon micro (retour)** / **Arrêter le retour de mon micro** — vous vous
+  entendez, au niveau de micro réglé, jusqu'à ce que vous l'arrêtiez (ou quittiez
+  le salon). Utilisez un casque : avec des haut-parleurs, ça fait du larsen.
+  Couper son micro ou se rendre sourd le coupe aussi. Raccourci :
+  `Ctrl` + `Alt` + `M`.
 - **Décrire ma vidéo** et **Épingler ma vidéo** — appels vidéo uniquement.
 
 **Sur la ligne de quelqu'un d'autre :**
@@ -365,14 +385,16 @@ parcourir. Dans l'ordre :
 | Pistes                  | —           | Apparaît dès qu'un enregistrement existe. Télécharge un zip avec un fichier par personne, alignés et complétés à la même durée. |
 | Enregistrements         | —           | Ouvre la boîte de dialogue Enregistrements : tous les enregistrements de ce salon, y compris les précédents, à télécharger.     |
 | Diffusion en direct     | —           | Ouvre le panneau où vous saisissez les informations d'un serveur Icecast et lancez la diffusion de l'appel vers l'extérieur.    |
-| Qui parle               | `W`         | Annonce qui parle en ce moment ou vient de parler, avec des numéros.                                                            |
+| Qui parle               | `W`         | Annonce qui parle en ce moment ou vient de parler.                                                                              |
 | Notes partagées         | `Alt` + `N` | Ouvre le bloc-notes partagé du salon dans un nouvel onglet. Présent seulement si cette instance a la fonction configurée.       |
 | Réglages audio          | —           | Choix du micro et des haut-parleurs, traitement de la voix, voix haute-fidélité, micros supplémentaires.                        |
 | Quitter                 | —           | Quitte l'appel et revient au hall.                                                                                              |
 
 ## Pied de page
 
-Un lien vers le projet SonicRoom, et le lien vers ce manuel.
+Un lien vers le projet SonicRoom, le lien vers ce manuel et, dans un salon, le
+bouton **Raccourcis clavier (?)**, qui ouvre la liste de tous les raccourcis
+(comme la touche `?`).
 
 ---
 
@@ -385,16 +407,17 @@ faut d'abord y répondre.
 
 ## Lettres seules
 
-| Touche | Action                                                                |
-| ------ | --------------------------------------------------------------------- |
-| `M`    | Couper / réactiver votre micro                                        |
-| `A`    | Démarrer / arrêter le partage du son d'un écran ou d'un onglet        |
-| `F`    | Ouvrir le sélecteur « Diffuser de l'audio »                           |
-| `D`    | Atténuation automatique activée / désactivée pour tout le salon       |
-| `R`    | Démarrer / arrêter l'enregistrement                                   |
-| `W`    | Qui parle — annonce les dernières personnes à avoir parlé, numérotées |
-| `V`    | Caméra activée / désactivée — **appels vidéo uniquement**             |
-| `E`    | Vidéo en plein écran — **appels vidéo uniquement**                    |
+| Touche | Action                                                          |
+| ------ | --------------------------------------------------------------- |
+| `M`    | Couper / réactiver votre micro                                  |
+| `A`    | Démarrer / arrêter le partage du son d'un écran ou d'un onglet  |
+| `F`    | Ouvrir le sélecteur « Diffuser de l'audio »                     |
+| `D`    | Atténuation automatique activée / désactivée pour tout le salon |
+| `R`    | Démarrer / arrêter l'enregistrement                             |
+| `W`    | Qui parle — annonce les dernières personnes à avoir parlé       |
+| `?`    | Ouvre la liste de tous les raccourcis clavier                   |
+| `V`    | Caméra activée / désactivée — **appels vidéo uniquement**       |
+| `E`    | Vidéo en plein écran — **appels vidéo uniquement**              |
 
 `V` et `E` ne font rien dans un appel audio : ces lettres y restent libres.
 
@@ -404,13 +427,14 @@ Sur un Mac, `Alt` désigne la touche **Option** (celle à côté de Commande) : 
 ce qui suit fonctionne de la même façon avec elle, et l'application y nomme ces
 raccourcis « Option ».
 
-| Touche                                     | Action                                                                                        |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `Alt` + `1` … `Alt` + `9`                  | Relit les derniers messages. `1` est le plus récent, `2` le précédent, et ainsi de suite.     |
-| `Alt` + `0`                                | Relit le dixième message le plus récent.                                                      |
-| Le même `Alt` + chiffre deux fois de suite | Copie ce message dans le presse-papiers.                                                      |
-| `Alt` + `N`                                | Ouvre les notes partagées du salon dans un nouvel onglet.                                     |
-| `Ctrl` + `Maj` + `M`                       | Coupe les micros de tout le monde : **salons modérés seulement**, et si vous y êtes autorisé. |
+| Touche                                     | Action                                                                                                                                                                                                                   |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Alt` + `1` … `Alt` + `9`                  | Relit les derniers messages. `1` est le plus récent, `2` le précédent, et ainsi de suite.                                                                                                                                |
+| `Alt` + `0`                                | Relit le dixième message le plus récent.                                                                                                                                                                                 |
+| Le même `Alt` + chiffre deux fois de suite | Copie ce message dans le presse-papiers.                                                                                                                                                                                 |
+| `Alt` + `N`                                | Ouvre les notes partagées du salon dans un nouvel onglet.                                                                                                                                                                |
+| `Ctrl` + `Maj` + `M`                       | Coupe les micros de tout le monde : **salons modérés seulement**, et si vous y êtes autorisé.                                                                                                                            |
+| `Ctrl` + `Alt` + `M`                       | Retour de votre micro (vous vous entendez à votre niveau de micro) activé / désactivé. Sur Mac, `Ctrl` + `Option` + `M` ; avec VoiceOver actif cette combinaison lui appartient, utilisez alors l'option de votre ligne. |
 
 La relecture `Alt` + chiffre est le seul jeu de raccourcis qui **fonctionne aussi
 pendant que vous tapez dans la zone de chat**, et il marche que le panneau soit
@@ -471,9 +495,11 @@ se distinguer de la parole.
 
 **« Qui parle » (`W`).** Les voix vont et viennent, et un lecteur d'écran ne peut
 pas les suivre. Appuyez sur `W` et SonicRoom nomme les personnes qui parlent ou
-viennent de parler, numérotées « 1. Ana, 2. Luis, 3. Marta », de la plus récente
-à la plus ancienne. Les mêmes numéros apparaissent brièvement sur leurs vignettes,
-donc une personne voyante à côté de vous voit la même liste.
+viennent de parler : « Ont parlé récemment : Ana, Luis, Marta », de la plus
+récente à la plus ancienne. C'est le dernier moment où chacun a été entendu qui
+compte : quelqu'un qui ne s'arrête jamais (ou un micro ouvert qui renvoie l'écho)
+sort toujours en premier. Leurs vignettes affichent brièvement leur rang, donc
+une personne voyante à côté de vous voit la même liste.
 
 ---
 
@@ -934,6 +960,11 @@ de la barre vidéo. Elle n'est conservée que dans ce navigateur.
 | Le même `Alt` + chiffre deux fois       | Copier ce message                                               |
 | `Alt` + `N`                             | Notes partagées dans un nouvel onglet                           |
 | `Ctrl` + `Maj` + `M`                    | Couper tous les micros (salons modérés)                         |
+| `Ctrl` + `Alt` + `M`                    | Retour de votre micro                                           |
+| `?`                                     | Liste des raccourcis clavier                                    |
+| Dans la liste : `1`…`9`, `0`, `²`       | Volume de cette personne (10–90 %, 100 %, 0 %)                  |
+| Dans la liste : `Ctrl` + `M`            | La couper pour vous                                             |
+| Dans la liste : `Ctrl` + `Maj` + `M`    | La couper pour tout le monde (salons modérés)                   |
 | `Tab` / `Maj` + `Tab`                   | D'une partie de l'application à l'autre                         |
 | `Gauche` / `Droite`                     | Parcourir une barre ; régler un curseur                         |
 | `Haut` / `Bas`                          | Parcourir une liste                                             |

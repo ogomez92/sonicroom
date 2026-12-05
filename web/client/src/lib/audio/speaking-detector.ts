@@ -20,7 +20,6 @@ const SPEAK_HOLD_MS = 600; // stay "speaking" this long after dropping below
 // How many recent talkers the W readout announces + numbers, and how long the
 // numbered badges stay on their tiles.
 const RECENT_SPEAKERS_MAX = 3;
-const RECENT_SPEAKERS_KEEP = 12; // history kept (≥ MAX) so departures don't starve it
 const SPEAKER_BADGE_MS = 3000;
 
 // Root-mean-square of a time-domain buffer (the talk-level estimate).
@@ -30,11 +29,27 @@ export function rms(buf: Float32Array): number {
   return Math.sqrt(sum / buf.length);
 }
 
-// Push a talker to the front of the most-recent-first history (deduped, capped).
-export function pushRecentSpeaker(list: string[], key: string, keep: number): string[] {
-  const next = list.filter((p) => p !== key);
-  next.unshift(key);
-  return next.slice(0, keep);
+// The recent talkers, most recently HEARD first: ranked by the last moment each
+// one's level crossed the threshold — not by when they last STARTED talking. A
+// rising-edge history buried anyone who never stopped (an open mic, a room echo,
+// a long monologue): their one rising edge sank below everyone who paused and
+// resumed, so W left out the very person whose tile said "speaking".
+export function rankRecentSpeakers(
+  lastLoudAt: ReadonlyMap<string, number>,
+  isPresent: (key: string) => boolean,
+  max: number,
+): string[] {
+  return [...lastLoudAt]
+    .filter(([key]) => isPresent(key))
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, max)
+    .map(([key]) => key);
+}
+
+// "Marco, Ricardo, Jose" — most recently heard first, no spoken numbers ("1.
+// Marco, 2. Ricardo" read oddly). The numbered tile badges keep the visual order.
+export function formatSpeakerList(names: string[]): string {
+  return names.join(", ");
 }
 
 // The hold/debounce transition: a peer is "speaking" while within holdMs of the
@@ -56,8 +71,6 @@ export class SpeakingDetector {
   private readonly speakLoudAt = new Map<string, number>();
   // the debounced on/off we've pushed to the store
   private readonly speaking = new Map<string, boolean>();
-  // most-recent-first talk history feeding the readout
-  private recent: string[] = [];
   // a reused scratch buffer
   private buf: Float32Array<ArrayBuffer> | null = null;
   // clears the numbered badges a couple of seconds after the readout
@@ -103,12 +116,9 @@ export class SpeakingDetector {
       if (speaking === was) continue;
       this.speaking.set(key, speaking);
       this.store.getState().setPeerSpeaking(key, speaking);
-      // On a rising edge, push this talker to the front of the recency list
-      // (deduped, capped) — newest first, the order the readout numbers them.
-      if (speaking) this.recent = pushRecentSpeaker(this.recent, key, RECENT_SPEAKERS_KEEP);
     }
     // Forget detection state for tiles that have gone away.
-    for (const key of this.speaking.keys()) {
+    for (const key of this.speakLoudAt.keys()) {
       if (!this.registry.peerAudios.has(key)) {
         this.speaking.delete(key);
         this.speakLoudAt.delete(key);
@@ -122,7 +132,11 @@ export class SpeakingDetector {
   // who has since left, caps to the top few, clears badges after a couple seconds.
   announceSpeakers() {
     const peers = this.store.getState().peers;
-    const ids = this.recent.filter((peerId) => peers.has(peerId)).slice(0, RECENT_SPEAKERS_MAX);
+    const ids = rankRecentSpeakers(
+      this.speakLoudAt,
+      (peerId) => peers.has(peerId),
+      RECENT_SPEAKERS_MAX,
+    );
     if (this.badgeTimer) clearTimeout(this.badgeTimer);
     if (ids.length === 0) {
       this.store.getState().setSpeakerBadges({});
@@ -132,10 +146,10 @@ export class SpeakingDetector {
     const badges: Record<string, number> = {};
     const names = ids.map((peerId, i) => {
       badges[peerId] = i + 1;
-      return `${i + 1}. ${peers.get(peerId)?.displayName ?? announce_a_participant()}`;
+      return peers.get(peerId)?.displayName ?? announce_a_participant();
     });
     this.store.getState().setSpeakerBadges(badges);
-    this.store.getState().announce(announce_speakers_list({ names: names.join(", ") }));
+    this.store.getState().announce(announce_speakers_list({ names: formatSpeakerList(names) }));
     this.badgeTimer = setTimeout(() => {
       this.store.getState().setSpeakerBadges({});
       this.badgeTimer = null;

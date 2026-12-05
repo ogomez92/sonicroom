@@ -20,6 +20,7 @@ import { FileStreamPlayer } from "./FileStreamPlayer";
 import { AudioSourceDialog } from "./AudioSourceDialog";
 import { RecordingPasswordDialog } from "./RecordingPasswordDialog";
 import { RecordingsDialog } from "./RecordingsDialog";
+import { KeyboardShortcutsDialog } from "./KeyboardShortcutsDialog";
 import { Chat } from "./Chat";
 import { JoinRequests } from "./JoinRequests";
 import { LanguageSelect } from "./LanguageSelect";
@@ -140,6 +141,7 @@ export function Room() {
     setPeerVolume,
     setPeerLocalMute,
     setMicGain,
+    setSelfMonitor,
     setStreamMonitorVolume,
     sendChatMessage,
     decideJoinRequest,
@@ -162,6 +164,8 @@ export function Room() {
   const [errorMsg, setErrorMsg] = useState("");
   const [chatOpen, setChatOpen] = useState(false);
   const [audioSourceOpen, setAudioSourceOpen] = useState(false);
+  // The "?" keyboard-shortcuts cheat sheet (also opened from the footer link).
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   // The recording dialogs: "password" asks for the room's recording password
   // before its first recording; "recordings" lists everything the room
   // recorded. Each hands focus back to whatever opened it.
@@ -288,6 +292,7 @@ export function Room() {
   const isVideoOn = useRoomStore((s) => s.isVideoOn);
   // Which camera/screen is pinned to the video stage (local view choice).
   const pinnedVideo = useRoomStore((s) => s.pinnedVideo);
+  const selfMonitor = useRoomStore((s) => s.selfMonitor);
 
   // Record button / R: stop a running recording, else start one — asking for
   // the room's recording password first when this is the room's first
@@ -484,6 +489,29 @@ export function Room() {
         return;
       }
 
+      // Ctrl+Alt+M (Ctrl+Option+M on a Mac): self-monitor on/off — hear our own
+      // mic at the level we set. Physical key, like the other chords.
+      if (e.ctrlKey && e.altKey && !e.shiftKey && !e.metaKey && e.code === "KeyM") {
+        e.preventDefault();
+        const st = useRoomStore.getState();
+        if (!st.hasMic) {
+          st.announce(m.announce_monitor_no_mic());
+          return;
+        }
+        const next = !st.selfMonitor;
+        setSelfMonitor(next);
+        st.announce(next ? m.announce_monitor_on() : m.announce_monitor_off());
+        return;
+      }
+
+      // "?" opens the shortcuts cheat sheet (Shift is how "?" is typed, so it
+      // is matched on the produced character, before the modifier bail below).
+      if (e.key === "?" && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        e.preventDefault();
+        setShortcutsOpen(true);
+        return;
+      }
+
       // Single-letter room shortcuts must not hijack browser/OS combos like
       // Ctrl+R (reload), Alt+D (address bar) or Cmd+R — bail when any of
       // Ctrl/Alt/Meta is held. (Shift stays allowed: it's how the uppercase
@@ -546,6 +574,7 @@ export function Room() {
     openNotes,
     toggleVideo,
     muteAll,
+    setSelfMonitor,
   ]);
 
   const handleLeave = useCallback(() => {
@@ -797,6 +826,8 @@ export function Room() {
               hasMic={hasMic}
               micGain={micGain}
               onMicGainChange={hasMic ? setMicGain : undefined}
+              selfMonitor={selfMonitor}
+              onSelfMonitorChange={hasMic ? setSelfMonitor : undefined}
               onVolumeChange={setPeerVolume}
               onLocalMuteChange={setPeerLocalMute}
               kickEnabled={kickEnabled}
@@ -873,7 +904,7 @@ export function Room() {
           canMuteAll={canMuteAll}
           onMuteAll={muteAll}
         />
-        <FooterLinks />
+        <FooterLinks onShowShortcuts={() => setShortcutsOpen(true)} />
       </footer>
 
       {/* Screen reader announcements (peer join/leave, recording, etc.).
@@ -917,6 +948,14 @@ export function Room() {
           initialRoom={roomName}
           initialPassword={useRoomStore.getState().recordingPassword ?? ""}
           passwordSetBy={useRoomStore.getState().recordingPasswordSetBy}
+        />
+      )}
+
+      {shortcutsOpen && (
+        <KeyboardShortcutsDialog
+          onClose={() => setShortcutsOpen(false)}
+          isVideo={roomIsVideo}
+          moderated={moderation != null}
         />
       )}
 

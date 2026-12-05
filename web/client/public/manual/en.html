@@ -644,11 +644,29 @@ participant</p>
 <p>The pieces you may hear are: <em>you</em>, <em>text only</em> (joined
 without a microphone), <em>muted</em>, <em>speaking</em>, <em>sharing
 video</em>, <em>sharing screen</em>, <em>pinned</em>, <em>muted by
-you</em>, and a vote count when a vote to remove that person is
+you</em>, <em>monitoring your audio</em> (on your own row, while you
+hear yourself), and a vote count when a vote to remove that person is
 running.</p>
 <p>Press <code>Enter</code> on a row to open that person’s options. This
 replaces the list with a second list, and <code>Escape</code> or
 <code>Backspace</code> brings you back.</p>
+<p><strong>Shortcuts on the selected person.</strong> Without opening
+their options, while on a row:</p>
+<ul>
+<li>The number keys set their volume (for you only): <code>1</code> is
+10 %, <code>2</code> is 20 %, … <code>9</code> is 90 % and
+<code>0</code> is 100 %. The key left of <code>1</code> (<code>`</code>
+on a US keyboard, <code>º</code> on a Spanish one) sets 0 %. On your own
+row they set your microphone level.</li>
+<li><code>Ctrl</code> + <code>M</code> mutes or unmutes them <strong>for
+you only</strong>.</li>
+<li><code>Ctrl</code> + <code>Shift</code> + <code>M</code> mutes them
+<strong>for everyone</strong> — moderated rooms only, and only if you
+may. Outside the list the same chord mutes the whole room; inside it, it
+acts on the selected person only.</li>
+</ul>
+<p>They work the same inside that person’s options. They read the
+physical keys, so any keyboard layout works.</p>
 <h2 id="participant-options">Participant options</h2>
 <p>What you find here depends on whose row you opened.</p>
 <p><strong>On your own row:</strong></p>
@@ -658,6 +676,11 @@ replaces the list with a second list, and <code>Escape</code> or
 <code>Home</code>/<code>End</code> for minimum and maximum. This is a
 boost applied before your voice leaves your machine, so it changes what
 everyone hears.</li>
+<li><strong>Monitor my audio</strong> / <strong>Stop monitoring my
+audio</strong> — you hear yourself, at the microphone level you set,
+until you turn it off (or leave the room). Use headphones: on speakers
+it feeds back. Muting or deafening silences it too. Shortcut:
+<code>Ctrl</code> + <code>Alt</code> + <code>M</code>.</li>
 <li><strong>Describe my video</strong> and <strong>Pin my video</strong>
 — video calls only.</li>
 </ul>
@@ -780,7 +803,7 @@ streaming the call out to it.</td>
 <tr class="even">
 <td>Who’s talking</td>
 <td><code>W</code></td>
-<td>Says who is talking now or talked recently, numbered.</td>
+<td>Says who is talking now or talked recently.</td>
 </tr>
 <tr class="odd">
 <td>Shared notes</td>
@@ -802,8 +825,10 @@ microphones.</td>
 </tbody>
 </table>
 <h2 id="footer">Footer</h2>
-<p>A link back to the SonicRoom project, and the link to this
-manual.</p>
+<p>A link back to the SonicRoom project, the link to this manual and,
+inside a room, the <strong>Keyboard shortcuts (?)</strong> button, which
+opens a dialog listing every shortcut (as does the <code>?</code>
+key).</p>
 <hr />
 <h1 id="every-keyboard-shortcut">Every keyboard shortcut</h1>
 <p>These work anywhere in the call, <strong>as long as the keyboard
@@ -841,13 +866,17 @@ dialog is open, because that dialog has to be answered first.</p>
 </tr>
 <tr class="even">
 <td><code>W</code></td>
-<td>Who’s talking — announces recent speakers, numbered</td>
+<td>Who’s talking — announces recent speakers</td>
 </tr>
 <tr class="odd">
+<td><code>?</code></td>
+<td>Open the dialog listing every keyboard shortcut</td>
+</tr>
+<tr class="even">
 <td><code>V</code></td>
 <td>Camera on / off — <strong>video calls only</strong></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>E</code></td>
 <td>Video full screen on / off — <strong>video calls only</strong></td>
 </tr>
@@ -861,8 +890,8 @@ one next to Command) — everything below works the same with it, and the
 app labels these shortcuts “Option” there.</p>
 <table>
 <colgroup>
-<col style="width: 31%" />
-<col style="width: 68%" />
+<col style="width: 15%" />
+<col style="width: 84%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -893,6 +922,13 @@ app labels these shortcuts “Option” there.</p>
 <td><code>Ctrl</code> + <code>Shift</code> + <code>M</code></td>
 <td>Mute everyone’s microphones — <strong>moderated rooms only</strong>,
 and only if you may.</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl</code> + <code>Alt</code> + <code>M</code></td>
+<td>Monitor your own audio (hear yourself at your mic level) on / off.
+On a Mac it is <code>Ctrl</code> + <code>Option</code> + <code>M</code>;
+with VoiceOver running that chord belongs to VoiceOver, so use the
+option on your own row instead.</td>
 </tr>
 </tbody>
 </table>
@@ -989,9 +1025,11 @@ distinguishable from speech.</p>
 <p><strong>“Who’s talking” (<code>W</code>).</strong> Voices come and go
 and a screen reader cannot follow them. Press <code>W</code> and
 SonicRoom names the people who are talking now or talked in the last
-little while, numbered “1. Ana, 2. Luis, 3. Marta” — most recent first.
-The same numbers appear briefly on their tiles, so a sighted person next
-to you sees the same list.</p>
+little while — “Recent speakers: Ana, Luis, Marta”, most recent first.
+It counts the last moment each person was heard, so someone who never
+stops (or an open mic feeding echo) always comes first. Their tiles
+briefly show their place in the order, so a sighted person next to you
+sees the same list.</p>
 <hr />
 <h1 id="talking-and-listening">Talking and listening</h1>
 <p><strong>Mute</strong> with <code>M</code>, or the first button in the
@@ -1434,8 +1472,8 @@ video toolbar. It is kept in this browser only.</p>
 <h1 id="one-page-key-reference">One-page key reference</h1>
 <table>
 <colgroup>
-<col style="width: 47%" />
-<col style="width: 52%" />
+<col style="width: 46%" />
+<col style="width: 53%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -1494,63 +1532,85 @@ video toolbar. It is kept in this browser only.</p>
 <td>Mute everyone (moderated rooms)</td>
 </tr>
 <tr class="odd">
+<td><code>Ctrl</code> + <code>Alt</code> + <code>M</code></td>
+<td>Monitor your own audio</td>
+</tr>
+<tr class="even">
+<td><code>?</code></td>
+<td>Keyboard shortcuts dialog</td>
+</tr>
+<tr class="odd">
+<td>In the list: <code>1</code>…<code>9</code>, <code>0</code>,
+<code>`</code></td>
+<td>That person’s volume (10–90 %, 100 %, 0 %)</td>
+</tr>
+<tr class="even">
+<td>In the list: <code>Ctrl</code> + <code>M</code></td>
+<td>Mute that person for you</td>
+</tr>
+<tr class="odd">
+<td>In the list: <code>Ctrl</code> + <code>Shift</code> +
+<code>M</code></td>
+<td>Mute them for everyone (moderated rooms)</td>
+</tr>
+<tr class="even">
 <td><code>Tab</code> / <code>Shift</code> + <code>Tab</code></td>
 <td>Between parts of the app</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Left</code> / <code>Right</code></td>
 <td>Along a toolbar; change a slider</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Up</code> / <code>Down</code></td>
 <td>Through a list</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Home</code> / <code>End</code></td>
 <td>First / last; minimum / maximum</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Enter</code> / <code>Space</code></td>
 <td>Activate</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Escape</code></td>
 <td>Close panel, dialog or full screen</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Backspace</code></td>
 <td>Back out of options; up a folder</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Enter</code> in the message box</td>
 <td>Send</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Shift</code> + <code>Enter</code> in the message box</td>
 <td>New line</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Ctrl</code> / <code>Cmd</code> + <code>C</code> on a
 message</td>
 <td>Copy it</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>NVDA</code> + <code>Space</code></td>
 <td>NVDA: browse mode ↔︎ focus mode</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>JAWS key</code> + <code>Z</code></td>
 <td>JAWS: Virtual Cursor off / on</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Caps Lock</code> + <code>Space</code></td>
 <td>Narrator: Scan Mode off / on</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Left</code> + <code>Right</code> together</td>
 <td>VoiceOver: Quick Nav off / on</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>Orca Modifier</code> + <code>A</code></td>
 <td>Orca: browse mode ↔︎ focus mode</td>
 </tr>

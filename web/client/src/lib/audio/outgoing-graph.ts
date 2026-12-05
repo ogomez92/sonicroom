@@ -39,6 +39,9 @@ export class OutgoingAudioGraph {
   private limiter: DynamicsCompressorNode | null = null;
   private outDest: MediaStreamAudioDestinationNode | null = null;
   private micStream: MediaStream | null = null;
+  // Self-monitor tap: limiter → selfMonitorGain → speakers (created on first use).
+  // Post-gain/limiter, so we hear exactly the level we're sending.
+  private selfMonitorGain: GainNode | null = null;
   // Share sub-graph (displaySource → shareDest) + its capture + producer.
   private displaySource: MediaStreamAudioSourceNode | null = null;
   private shareDest: MediaStreamAudioDestinationNode | null = null;
@@ -112,6 +115,29 @@ export class OutgoingAudioGraph {
   setMicGain(gain: number) {
     this.store.getState().setMicGain(gain);
     this.micGain?.gain.setTargetAtTime(gain, this.ctx.currentTime, GAIN_RAMP);
+  }
+
+  // Self-monitor on/off: route the processed mic (post mic-gain + limiter) to our
+  // own speakers. Deafened silences it too (deafen means "I hear nothing").
+  // Mute needs no handling: a muted mic track already feeds the graph silence.
+  applySelfMonitor() {
+    const { selfMonitor, isDeafened } = this.store.getState();
+    const on = selfMonitor && !isDeafened;
+    if (!on && !this.selfMonitorGain) return;
+    this.ensure();
+    if (!this.selfMonitorGain) {
+      const g = this.ctx.createGain();
+      g.gain.value = 0;
+      this.limiter!.connect(g);
+      g.connect(this.ctx.destination);
+      this.selfMonitorGain = g;
+    }
+    this.selfMonitorGain.gain.setTargetAtTime(on ? 1 : 0, this.ctx.currentTime, GAIN_RAMP);
+  }
+
+  setSelfMonitor(on: boolean) {
+    this.store.getState().setSelfMonitor(on);
+    this.applySelfMonitor();
   }
 
   // Live local-monitor volume for the file stream: persist + ramp the monitor gain.
@@ -264,6 +290,7 @@ export class OutgoingAudioGraph {
       this.micSource?.disconnect();
       this.micGain?.disconnect();
       this.limiter?.disconnect();
+      this.selfMonitorGain?.disconnect();
       this.displaySource?.disconnect();
       this.shareDest?.disconnect();
       this.fileSource?.disconnect();
@@ -274,6 +301,7 @@ export class OutgoingAudioGraph {
     this.micSource = null;
     this.micGain = null;
     this.limiter = null;
+    this.selfMonitorGain = null;
     this.outDest = null;
     this.micStream = null;
     this.displaySource = null;
