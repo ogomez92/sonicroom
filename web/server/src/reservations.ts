@@ -49,7 +49,7 @@ export const reservationSchema = z.object({
   hostKeyHash: z.string().regex(/^[0-9a-f]{64}$/),
   // The moderation policy the room is opened with (the lobby's fieldset is
   // ignored for a reserved room). Defaults fill in whatever the file omits.
-  moderation: moderationPolicySchema.default({}),
+  moderation: moderationPolicySchema.prefault({}),
   createdAt: z.string().datetime().optional(),
   // ISO timestamp after which the reservation is ignored (the name is free
   // again); null/absent = never expires.

@@ -13,12 +13,24 @@ import {
   parseReservationsFile,
   pruneExpired,
   removeReservation,
+  reservationSchema,
   ReservationStore,
   upsertReservation,
   verifyHostKey,
 } from "./reservations.js";
 
 const NOW = Date.parse("2026-09-15T12:00:00Z");
+
+describe("reservationSchema", () => {
+  // zod 4's .default({}) returns {} untouched (no inner defaults), so a file
+  // entry without `moderation` would open the room with an empty policy.
+  it("fills the full default moderation policy when the entry omits it", () => {
+    const r = reservationSchema.parse({ hostKeyHash: "a".repeat(64) });
+    assert.equal(r.moderation.recording, "admins");
+    assert.equal(r.moderation.shareAudio, "everyone");
+    assert.equal(r.moderation.multipleAdmins, false);
+  });
+});
 
 describe("host keys", () => {
   it("generates URL-safe keys and verifies only the matching one", () => {
